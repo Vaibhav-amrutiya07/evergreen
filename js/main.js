@@ -35,9 +35,27 @@
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  function scrollToY(y, duration = 1.4) {
-    if (lenis) lenis.scrollTo(y, { duration, easing: t => 1 - Math.pow(1 - t, 4) });
-    else gsap.to(window, { scrollTo: y, duration: reduceMotion ? 0 : duration, ease: 'power3.inOut' });
+  // After a programmatic scroll, make sure every pinned section (hero,
+  // testimonials) has caught up with the final position. Without this the
+  // hero could stay parked at the end of its pin and leave a blank screen.
+  function resyncPins() {
+    ScrollTrigger.update();
+    requestAnimationFrame(() => {
+      ScrollTrigger.update();
+      if (window.scrollY < 2) emit('hero:progress', 0);
+    });
+  }
+  function scrollToY(y, duration = 1.4, onDone) {
+    const done = () => { resyncPins(); if (onDone) onDone(); };
+    if (lenis) {
+      lenis.scrollTo(y, {
+        duration, force: true, lock: true,              // user wheel can't fight the trip
+        easing: t => 1 - Math.pow(1 - t, 4),
+        onComplete: done
+      });
+    } else {
+      gsap.to(window, { scrollTo: y, duration: reduceMotion ? 0 : duration, ease: 'power3.inOut', onComplete: done });
+    }
   }
 
   /* =============================================
@@ -113,8 +131,8 @@
 
       const paint = () => {
         const v = state.v;
-        pct.textContent = Math.round(v);
-        fill.style.transform = `scaleX(${v / 100})`;
+        if (pct) pct.textContent = Math.round(v);
+        if (fill) fill.style.transform = `scaleX(${v / 100})`;
         const label = labels[v >= 100 ? 3 : Math.min(2, Math.floor(v / 33.4))];
         if (status.textContent !== label) {
           status.textContent = label;
@@ -295,14 +313,15 @@
   function setHeroProgress(p) {
     window.__heroProgress = p;
     emit('hero:progress', p);
-    $('#hudPct').textContent = String(Math.round(p * 100)).padStart(2, '0');
+    const hudPct = $('#hudPct'); if (hudPct) hudPct.textContent = String(Math.round(p * 100)).padStart(2, '0');
     segs.forEach((s, i) => s.style.setProperty('--f', Math.min(1, Math.max(0, p * 6 - i))));
     const s = Math.min(5, Math.floor(p * 6 + 1e-4));
     if (s === curStage) return;
     curStage = s;
-    $('#buildNum').textContent = '0' + (s + 1);
-    $('#hudTag').textContent = 'DWG-EES-00' + (s + 1) + ' · ' + STAGES[s][2];
-    const name = $('#buildName'), desc = $('#buildDesc');
+    const hudTag = $('#hudTag'); if (hudTag) hudTag.textContent = 'DWG-EES-00' + (s + 1) + ' · ' + STAGES[s][2];
+    const num = $('#buildNum'), name = $('#buildName'), desc = $('#buildDesc');
+    if (!name || !desc) return;               // build card removed from the hero
+    if (num) num.textContent = '0' + (s + 1);
     gsap.timeline()
       .to([name, desc], { yPercent: -40, opacity: 0, duration: .15, ease: 'power2.in' })
       .add(() => { name.textContent = STAGES[s][0]; desc.textContent = STAGES[s][1]; })
@@ -316,7 +335,7 @@
       ScrollTrigger.create({
         trigger: '#hero', start: 'top top',
         end: () => '+=' + Math.round(window.innerHeight * (ctx.conditions.desktop ? 3 : 2.2)),
-        pin: true, scrub: true, anticipatePin: 1,
+        pin: true, scrub: true,
         onUpdate: self => setHeroProgress(self.progress),
         onRefresh: self => { window.__heroEnd = self.end; }
       });
@@ -512,7 +531,7 @@
         scrollTrigger: {
           trigger: section, start: 'top top',
           end: () => '+=' + Math.round(distance() * 1.15),
-          pin: '.stories__pin', scrub: 1, anticipatePin: 1, invalidateOnRefresh: true
+          pin: '.stories__pin', scrub: 1, invalidateOnRefresh: true
         }
       });
       gsap.ticker.add(shape);
@@ -622,8 +641,13 @@
     const goTop = () => {
       if (busy) return; busy = true; sparks();
       gsap.timeline().to(plug, { y: 26, duration: .14, ease: 'power2.out' }).to(plug, { y: 0, duration: .6, ease: 'elastic.out(1.2, .35)' });
-      setTimeout(() => scrollToY(0, 1.8), 120);
-      setTimeout(() => { busy = false; update(); }, 2100);
+      setTimeout(() => scrollToY(0, 1.8, () => {
+        // safety net: if anything is still out of place at the top, recalculate the pins once
+        const hero = $('#hero');
+        if (hero && Math.abs(hero.getBoundingClientRect().top) > 2) ScrollTrigger.refresh();
+        busy = false; update();
+      }), 120);
+      setTimeout(() => { if (busy) { busy = false; resyncPins(); update(); } }, 2600);  // fallback
     };
     let startY = null, pulled = 0;
     cord.addEventListener('pointerdown', e => { startY = e.clientY; pulled = 0; cord.setPointerCapture(e.pointerId); });
