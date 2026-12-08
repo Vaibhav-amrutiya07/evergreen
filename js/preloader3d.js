@@ -69,7 +69,7 @@ function init() {
       transparent: true, opacity: 0
     });
     const mesh = new THREE.Mesh(geo, mat);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: GREEN3, transparent: true, opacity: 0 }));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({ color: GREEN, transparent: true, opacity: 0 }));
     const g = new THREE.Group(); g.add(mesh); g.add(edges); spin.add(g);
     g.position.set(...pc.from);
     g.rotation.set((Math.random() - .5) * 3, (Math.random() - .5) * 3, (Math.random() - .5) * 2);
@@ -84,7 +84,7 @@ function init() {
     pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.sin(a) * r; pos[i * 3 + 2] = (Math.random() - .5) * .3;
   }
   ringGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const ringMat = new THREE.PointsMaterial({ color: GREEN3, size: 0.035, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+  const ringMat = new THREE.PointsMaterial({ color: GREEN, size: 0.035, transparent: true, opacity: 0, depthWrite: false });   // white preloader
   const orbit = new THREE.Points(ringGeo, ringMat); orbit.rotation.x = 1.15; scene.add(orbit);
 
   /* ---------- assembly timeline ---------- */

@@ -70,7 +70,7 @@ function init() {
   const cam = { dist: 10, zoom: 1.12, lift: 0.5 };
 
   // lights
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x223322, 0.6));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x4d4d4d, 0.75));
   const key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(4, 6, 6); scene.add(key);
   const rim = new THREE.PointLight(new THREE.Color(COL.green), 6, 12, 2);
@@ -119,7 +119,7 @@ function init() {
   /* =====================================================
      0. BLUEPRINT (wireframe drawn in on load)
   ===================================================== */
-  const bpMat = new THREE.LineBasicMaterial({ color: COL.green300, transparent: true, opacity: 0.95 });
+  const bpMat = new THREE.LineBasicMaterial({ color: COL.green, transparent: true, opacity: 0.95 });   // logo green reads on the white hero
   const blueprint = new THREE.Group(); model.add(blueprint);
   const bpLines = [];
   const bpBox = (w, h, d, x, y, z) => {
@@ -354,7 +354,7 @@ function init() {
     g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(0.5, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
   });
-  const floorMat = new THREE.MeshBasicMaterial({ map: floorTex, color: COL.green, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
+  const floorMat = new THREE.MeshBasicMaterial({ map: floorTex, color: COL.green, transparent: true, opacity: 0.22, depthWrite: false });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.position.y = floorY; rig.add(floor);
   const grid = new THREE.GridHelper(8, 32, COL.green, COL.green);
@@ -370,7 +370,7 @@ function init() {
     pSpeed[i] = 0.1 + Math.random() * 0.35;
   }
   pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-  const pMat = new THREE.PointsMaterial({ color: COL.green300, size: 0.025, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pMat = new THREE.PointsMaterial({ color: COL.green, size: 0.025, transparent: true, opacity: 0.55, depthWrite: false });
   const particles = new THREE.Points(pGeo, pMat); rig.add(particles);
 
   /* =====================================================
@@ -426,7 +426,7 @@ function init() {
   });
   screens.forEach((m, i) => tl.to(m, { opacity: 1, duration: 0.12, ease: 'none' }, 5.8 + i * 0.05));
   tl.to(powerLight, { intensity: 4, duration: 0.15, ease: 'none' }, 5.8)
-    .to(floorMat, { opacity: 0.7, duration: 0.2, ease: 'none' }, 5.8)
+    .to(floorMat, { opacity: 0.4, duration: 0.2, ease: 'none' }, 5.8)
     .to(rim, { intensity: 10, duration: 0.2, ease: 'none' }, 5.8);
   tl.set({}, {}, 6); // pin total duration to exactly 6
 
