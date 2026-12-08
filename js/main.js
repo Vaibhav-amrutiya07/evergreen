@@ -31,6 +31,7 @@
   let lenis = null;
   if (window.Lenis && !reduceMotion) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;                  // used by inner pages (article contents)
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -286,8 +287,10 @@
     const dark = new Set();
     const apply = () => header.classList.toggle('on-light', dark.size === 0);
     // hero is white now → only the logo-grey sections switch the header to dark glass
-    ['#products', '#testimonials', '.site-footer'].forEach(sel => {
-      let el = $(sel); if (!el) return;
+    const darkEls = ['#products', '#testimonials', '.site-footer'].map(sel => [sel, $(sel)])
+      .concat($$('[data-header-dark]').map((el, i) => ['dark-' + i, el]));
+    darkEls.forEach(([sel, el]) => {
+      if (!el) return;
       // a pinned element's own box excludes its pin duration — use its spacer
       if (el.parentElement && el.parentElement.classList.contains('pin-spacer')) el = el.parentElement;
       ScrollTrigger.create({
@@ -330,6 +333,7 @@
   }
 
   function initHero() {
+    if (!$('#hero')) return;                 // inner pages have no 3D hero
     if (reduceMotion) { setHeroProgress(1); return; }
     const mm = gsap.matchMedia();
     mm.add({ desktop: '(min-width: 992px)', mobile: '(max-width: 991.98px)' }, ctx => {
@@ -349,6 +353,10 @@
   function heroIntro() {
     if (heroIntroDone || reduceMotion) return; heroIntroDone = true;
     const words = $$('.hero__line').flatMap(l => splitWords(l));
+    if (!words.length) {                     // inner page: only the header drops in
+      gsap.from('.site-header .header-shell', { y: -40, opacity: 0, duration: 1, ease: 'expo.out' });
+      emit('page:intro'); return;
+    }
     // keep the shimmer on the split word(s) of "Priority."
     $$('.shine').forEach(sh => { $$('.split-line > span', sh).forEach(w => w.classList.add('shine')); sh.classList.remove('shine'); });
     gsap.timeline()
@@ -358,6 +366,7 @@
       .from('.hud-corner', { scale: 0, opacity: 0, duration: .6, stagger: .08 }, .4)
       .from('.trace-base path, .trace-nodes circle', { opacity: 0, duration: 1.2, stagger: .08 }, .2)
       .from('.hero__scroll-cue', { opacity: 0, y: 10, duration: .8 }, 1);
+    emit('page:intro');                      // inner pages start their banner animation here
   }
 
   /* =============================================
@@ -399,9 +408,9 @@
     }
 
     const cards = $$('.bento__card');
-    if (!reduceMotion) {
+    if (!reduceMotion && cards.length) {
       gsap.from(cards, { y: 80, opacity: 0, rotateX: -12, transformOrigin: '50% 100%', duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.bento', start: 'top 82%' } });
-      gsap.to('.bento__photo img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.bento__card--photo', start: 'top bottom', end: 'bottom top', scrub: true } });
+      if ($('.bento__card--photo')) gsap.to('.bento__photo img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.bento__card--photo', start: 'top bottom', end: 'bottom top', scrub: true } });
     }
 
     // tilt
@@ -571,6 +580,7 @@
       m.addEventListener('mouseleave', () => gsap.to(tw, { timeScale: 1, duration: .6 }));
     });
     if (reduceMotion) { loops.forEach(t => t.pause()); return; }
+    if (!$('#clients')) return;
     ScrollTrigger.create({
       trigger: '#clients', start: 'top bottom', end: 'bottom top',
       onUpdate: self => {
@@ -669,7 +679,8 @@
     const t = $(id); if (!t) return;
     e.preventDefault();
     const st = ScrollTrigger.getAll().find(s => s.trigger === t && s.pin);
-    scrollToY(st ? st.start : t.getBoundingClientRect().top + window.scrollY, 1.4);
+    const offset = +(t.dataset.offset || 0);
+    scrollToY(st ? st.start : t.getBoundingClientRect().top + window.scrollY - offset, 1.4);
   }));
 
   /* =============================================

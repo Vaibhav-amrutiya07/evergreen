@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Evergreen Electrical Services</title>
+  <meta name="description" content="Over 10 years designing, manufacturing and servicing electrical control and power panels in Vadodara, Gujarat. Our vision, mission and what we do.">
+  <meta name="theme-color" content="#61A01E">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (panel icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <!-- Lenis smooth scroll -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/inner.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="inner-page">
+
+  <!-- Custom cursor (desktop) -->
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <!-- =====================================================
+       HEADER — floating capsule + magnetic indicator + mega menu
+  ====================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-shell" id="headerShell">
+      <a class="brand" href="index.html" aria-label="Evergreen Electrical Services – Home">
+        <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo brand__logo--light">
+        <img src="assets/images/logo.png" alt="" aria-hidden="true" class="brand__logo brand__logo--dark">
+      </a>
+
+      <nav class="main-nav d-none d-lg-block" aria-label="Main">
+        <ul class="main-nav__list" id="mainNav">
+          <span class="main-nav__indicator" id="navIndicator" aria-hidden="true"></span>
+          <li><a class="nav-roll" href="index.html"><span data-text="Home">Home</span></a></li>
+          <li><a class="nav-roll is-active" aria-current="page" href="about.html"><span data-text="About">About</span></a></li>
+          <li class="has-mega">
+            <button class="nav-roll nav-roll--btn" id="megaToggle" type="button" aria-expanded="false" aria-controls="megaMenu">
+              <span data-text="Products">Products</span><i class="bi bi-chevron-down nav-caret"></i>
+            </button>
+          </li>
+          <li><a class="nav-roll" href="blog.html"><span data-text="Blog">Blog</span></a></li>
+          <li><a class="nav-roll" href="contact.html"><span data-text="Contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919998433224" class="call-pill" data-magnetic>
+          <span class="call-pill__icon"><i class="bi bi-telephone-fill"></i></span>
+          <span class="call-pill__text"><small>Call an engineer</small>+91 99984 33224</span>
+        </a>
+        <button class="burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mega menu -->
+      <div class="mega" id="megaMenu" role="region" aria-label="Products">
+        <div class="mega__inner">
+          <div class="mega__list" role="list">
+            <span class="mega__label">Panel families</span>
+            <a role="listitem" class="mega-link is-current" href="product-detail.html?product=apfc" data-img="assets/images/products/apfc.jpg" data-title="APFC Panel" data-desc="Automatic power factor correction that cuts electricity costs and avoids utility penalties."><span class="mega-link__code">APFC</span><span class="mega-link__name">Automatic Power Factor Correction</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=pcc" data-img="assets/images/products/pcc.jpg" data-title="PCC Panel" data-desc="Centralised, heavy-duty distribution for high-capacity industrial and commercial power."><span class="mega-link__code">PCC</span><span class="mega-link__name">Power Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=mcc" data-img="assets/images/products/mcc.jpg" data-title="MCC Panel" data-desc="Control and protection for every motor — DOL, Star-Delta and VFD starters."><span class="mega-link__code">MCC</span><span class="mega-link__name">Motor Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=pdb" data-img="assets/images/products/pdb.jpg" data-title="PDB Panel" data-desc="Safe, efficient power distribution from the main supply to every circuit."><span class="mega-link__code">PDB</span><span class="mega-link__name">Power Distribution Board</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=plc" data-img="assets/images/products/plc.jpg" data-title="PLC Panel" data-desc="Automation panels with SCADA and HMI integration for reliable process control."><span class="mega-link__code">PLC</span><span class="mega-link__name">Programmable Logic Controller</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=hvac" data-img="assets/images/products/hvac.jpg" data-title="HVAC Panel" data-desc="Control, monitoring and optimisation for heating, ventilation and air conditioning."><span class="mega-link__code">HVAC</span><span class="mega-link__name">Heating, Ventilation &amp; AC</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=vfd" data-img="assets/images/products/vfd.jpg" data-title="VFD Panel" data-desc="Precise motor speed and torque control for lower energy use and less wear."><span class="mega-link__code">VFD</span><span class="mega-link__name">Variable Frequency Drive</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=busduct" data-img="assets/images/products/busduct.jpg" data-title="LT Busduct System" data-desc="A compact, energy-efficient alternative to cable-based LT distribution."><span class="mega-link__code">LT</span><span class="mega-link__name">LT Busduct System</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <div class="mega__preview">
+            <div class="mega__img">
+              <img src="assets/images/products/apfc.jpg" alt="" id="megaImg">
+              <span class="mega__scan" aria-hidden="true"></span>
+            </div>
+            <div class="mega__copy">
+              <h4 id="megaTitle">APFC Panel</h4>
+              <p id="megaDesc">Automatic power factor correction that cuts electricity costs and avoids utility penalties.</p>
+              <a href="product-detail.html?product=apfc" class="power-btn power-btn--sm" id="megaLink">
+                <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+                <span class="power-btn__text">Explore panel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mega__foot">
+          <span><i class="bi bi-lightning-charge-fill"></i> Every panel is customisable &amp; scalable to your load.</span>
+          <a href="index.html#products" class="link-arrow link-arrow--light">View all products <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="offcanvas offcanvas-end mobile-nav" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo" id="mobileNavLabel">
+      <button type="button" class="mobile-nav__close" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="mobile-nav__list">
+        <li><a href="index.html"><small>01</small>Home</a></li>
+        <li><a href="about.html" class="is-active" aria-current="page"><small>02</small>About</a></li>
+        <li>
+          <button class="mobile-nav__sub-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileProducts" aria-expanded="false"><span><small>03</small>Products</span><i class="bi bi-plus-lg"></i></button>
+          <div class="collapse" id="mobileProducts">
+            <ul class="mobile-nav__sub">
+              <li><a href="product-detail.html?product=apfc">APFC Panel</a></li>
+              <li><a href="product-detail.html?product=pcc">PCC Panel</a></li>
+              <li><a href="product-detail.html?product=mcc">MCC Panel</a></li>
+              <li><a href="product-detail.html?product=pdb">PDB Panel</a></li>
+              <li><a href="product-detail.html?product=plc">PLC Panel</a></li>
+              <li><a href="product-detail.html?product=hvac">HVAC Panel</a></li>
+              <li><a href="product-detail.html?product=vfd">VFD Panel</a></li>
+              <li><a href="product-detail.html?product=busduct">LT Busduct System</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="blog.html"><small>04</small>Blog</a></li>
+        <li><a href="contact.html"><small>05</small>Contact</a></li>
+      </ul>
+      <div class="mobile-nav__contact">
+        <a href="tel:+919998433224"><i class="bi bi-telephone"></i> +91 99984 33224</a>
+        <a href="mailto:info.ees59@gmail.com"><i class="bi bi-envelope"></i> info.ees59@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =====================================================
+         PAGE BANNER + BREADCRUMB (same on every inner page)
+    ====================================================== -->
+    <section class="pagehead" data-page="about">
+      <div class="pagehead__bg" aria-hidden="true">
+        <svg class="pagehead__traces" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+          <g class="trace-base"><path d="M1440 90 H1210 L1160 140 H1020"/><path d="M1440 470 H1340 L1300 430 H1220"/><path d="M0 60 H70 L100 90"/></g>
+          <g class="trace-pulse"><path d="M1440 90 H1210 L1160 140 H1020"/><path d="M1440 470 H1340 L1300 430 H1220"/><path d="M0 60 H70 L100 90"/></g>
+          <g class="trace-nodes"><circle cx="1020" cy="140" r="4"/><circle cx="1220" cy="430" r="4"/><circle cx="100" cy="90" r="4"/></g>
+        </svg>
+        <span class="pagehead__ghost" data-bind-ghost>ABOUT</span>
+      </div>
+
+      <div class="container-xl pagehead__inner">
+        <div class="pagehead__main">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol class="crumbs__list">
+          <li class="crumbs__item"><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+          <li class="crumbs__item is-current" aria-current="page"><span class="crumbs__pill"><span class="crumbs__led" aria-hidden="true"></span><span data-bind-crumb>About Us</span></span></li>
+            </ol>
+          </nav>
+          <h1 class="pagehead__title">Built on <em>a decade</em> of panel engineering.</h1>
+          <p class="pagehead__sub">Designing, manufacturing and servicing every type of electrical control and power panel — for industrial, commercial and residential sites.</p>
+        </div>
+
+        <aside class="nameplate" aria-label="Page details">
+          <span class="nameplate__screw nameplate__screw--tl"></span><span class="nameplate__screw nameplate__screw--tr"></span>
+          <span class="nameplate__screw nameplate__screw--bl"></span><span class="nameplate__screw nameplate__screw--br"></span>
+          <div class="nameplate__top">
+            <img src="assets/images/logo.png" alt="" class="nameplate__logo">
+            <span class="nameplate__label">Rating plate</span>
+          </div>
+          <dl class="nameplate__rows">
+            <div><dt>Doc no.</dt><dd>EES-ABT-01</dd></div>
+            <div><dt>Section</dt><dd>About Us</dd></div>
+            <div><dt>Experience</dt><dd>10+ years</dd></div>
+            <div><dt>Location</dt><dd>Vadodara, IN</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="busbars pagehead__bus" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT — who we are
+    ====================================================== -->
+    <section class="ab-about section-pad">
+      <div class="container-xl">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <span class="eyebrow"><span class="led"></span>About Evergreen</span>
+            <h2 class="section-title" data-split>Every panel, <em>end to end.</em></h2>
+            <p class="ab-about__lead" data-reveal="up">
+              With over <strong>10 years of industry experience</strong>, Evergreen Electrical Services is a leading provider of electrical control/power panels and panel servicing.
+            </p>
+            <p class="ab-about__text" data-reveal="up">
+              We have successfully completed many projects, delivering high-quality, reliable solutions that meet the needs of a wide variety of industries. Our expertise spans designing, manufacturing and servicing all types of electrical control and power panels.
+            </p>
+
+            <ul class="ab-chips" data-reveal="up" aria-label="Capabilities">
+              <li><i class="fa-solid fa-compass-drafting"></i>Design</li>
+              <li><i class="fa-solid fa-industry"></i>Manufacturing</li>
+              <li><i class="fa-solid fa-screwdriver-wrench"></i>Servicing</li>
+              <li><i class="fa-solid fa-plug-circle-check"></i>Commissioning</li>
+            </ul>
+
+            <div class="ab-stats">
+              <div class="ab-stat" data-reveal="up">
+                <span class="ab-stat__num"><span data-count="10">0</span><sup>+</sup></span>
+                <span class="ab-stat__label">Years of industry experience</span>
+              </div>
+              <div class="ab-stat" data-reveal="up">
+                <span class="ab-stat__num"><span data-count="8">0</span></span>
+                <span class="ab-stat__label">Panel families built in-house</span>
+              </div>
+              <div class="ab-stat" data-reveal="up">
+                <span class="ab-stat__num">IP<span data-count="65">0</span></span>
+                <span class="ab-stat__label">Enclosure ratings up to</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="ab-visual">
+              <figure class="ab-visual__main" data-clip>
+                <img src="assets/images/about.jpg" alt="Control panel door with indicator lamps and selector switches" loading="lazy">
+              </figure>
+              <figure class="ab-visual__float" data-float>
+                <img src="assets/images/products/pcc.jpg" alt="PCC panel line-up" loading="lazy">
+                <figcaption><span class="led"></span>Built &amp; tested in-house</figcaption>
+              </figure>
+              <div class="spin-badge ab-visual__badge" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs><path id="abBadge" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+                  <text><textPath href="#abBadge">YOUR NECESSITY · IS OUR PRIORITY ·</textPath></text>
+                </svg>
+                <i class="bi bi-lightning-charge-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         OUR VISION — words light up, radar sweeps
+    ====================================================== -->
+    <section class="ab-vision" data-header-dark>
+      <div class="ab-vision__radar" aria-hidden="true">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span>
+        <span class="sweep"></span>
+        <span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span>
+      </div>
+      <div class="container-xl ab-vision__inner">
+        <span class="eyebrow eyebrow--light"><span class="led"></span>Our Vision</span>
+        <p class="ab-vision__text" id="visionText">
+          To be a <em>global leader</em> in electrical control/power panel manufacturing and services, delivering innovative, reliable, and high-quality solutions while maintaining the highest standards of safety, sustainability, and customer satisfaction.
+        </p>
+        <ul class="ab-vision__values" aria-label="What we stand for">
+          <li><i class="fa-solid fa-lightbulb"></i>Innovative</li>
+          <li><i class="fa-solid fa-circle-check"></i>Reliable</li>
+          <li><i class="fa-solid fa-helmet-safety"></i>Safe</li>
+          <li><i class="fa-solid fa-leaf"></i>Sustainable</li>
+          <li><i class="fa-solid fa-handshake"></i>Customer-first</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         OUR MISSION — three breaker modules that switch on
+    ====================================================== -->
+    <section class="ab-mission section-pad">
+      <div class="container-xl">
+        <div class="ab-mission__head">
+          <div>
+            <span class="eyebrow"><span class="led"></span>Our Mission</span>
+            <h2 class="section-title" data-split>Three commitments, <em>switched on.</em></h2>
+          </div>
+          <p class="section-sub" data-reveal="up">What we promise every client, on every panel we build and every site we service.</p>
+        </div>
+
+        <div class="row g-4 ab-breakers">
+          <div class="col-md-4">
+            <article class="breaker">
+              <div class="breaker__top">
+                <span class="breaker__sw" aria-hidden="true"><i></i></span>
+              </div>
+              <span class="breaker__icon"><i class="fa-solid fa-gauge-high"></i></span>
+              <h3>State-of-the-art panels</h3>
+              <p>To provide state-of-the-art electrical control/power panels that ensure operational efficiency, safety, and long-term performance for all industries.</p>
+              <span class="breaker__status"><span class="breaker__led"></span><span class="breaker__state">OFF</span></span>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="breaker">
+              <div class="breaker__top">
+                <span class="breaker__sw" aria-hidden="true"><i></i></span>
+              </div>
+              <span class="breaker__icon"><i class="fa-solid fa-arrows-rotate"></i></span>
+              <h3>Continuous improvement</h3>
+              <p>To continually improve our products and services by embracing new technologies and staying ahead of industry trends.</p>
+              <span class="breaker__status"><span class="breaker__led"></span><span class="breaker__state">OFF</span></span>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="breaker">
+              <div class="breaker__top">
+                <span class="breaker__sw" aria-hidden="true"><i></i></span>
+              </div>
+              <span class="breaker__icon"><i class="fa-solid fa-handshake"></i></span>
+              <h3>Lasting relationships</h3>
+              <p>To build lasting relationships with our clients by delivering solutions that meet and exceed their expectations, ensuring maximum satisfaction.</p>
+              <span class="breaker__status"><span class="breaker__led"></span><span class="breaker__state">OFF</span></span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         WHAT WE DO — single-line diagram: a busbar feeding 4 services
+    ====================================================== -->
+    <section class="ab-do section-pad">
+      <div class="container-xl">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="ab-do__intro">
+              <span class="eyebrow"><span class="led"></span>What We Do</span>
+              <h2 class="section-title" data-split>One team. <em>The entire lifecycle.</em></h2>
+              <p class="section-sub" data-reveal="up">From conceptualization and design to installation, commissioning and long-term servicing — handled by one team.</p>
+              <a href="contact.html" class="power-btn power-btn--dark" data-reveal="up">
+                <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+                <span class="power-btn__text">Start a project</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="sld" id="sld">
+              <div class="sld__bus" aria-hidden="true"><span class="sld__fill" id="sldFill"></span><span class="sld__label">MAIN BUS</span></div>
+
+              <article class="feed">
+                <span class="feed__node" aria-hidden="true"></span><span class="feed__wire" aria-hidden="true"></span>
+                <div class="feed__card">
+                  <div class="feed__head"><span class="feed__icon"><i class="fa-solid fa-industry"></i></span></div>
+                  <h3>Manufacturing of All Types of Electrical Control Panels</h3>
+                  <p>We specialize in custom-designed APFC Panels, PCC Panels, MCC Panels, Distribution Boards, PLC Panels, HVAC Panels and more — built to cater to your specific needs, whether in industrial, commercial or residential applications.</p>
+                  <ul class="feed__tags"><li>APFC</li><li>PCC</li><li>MCC</li><li>PDB</li><li>PLC</li><li>HVAC</li></ul>
+                </div>
+              </article>
+
+              <article class="feed">
+                <span class="feed__node" aria-hidden="true"></span><span class="feed__wire" aria-hidden="true"></span>
+                <div class="feed__card">
+                  <div class="feed__head"><span class="feed__icon"><i class="fa-solid fa-screwdriver-wrench"></i></span></div>
+                  <h3>Electrical Panel Servicing &amp; Maintenance</h3>
+                  <p>We provide comprehensive servicing and maintenance for all types of electrical control/power panels to ensure their long-term reliability and functionality. Our team is always available for troubleshooting, repairs and preventive maintenance.</p>
+                  <ul class="feed__tags"><li>Troubleshooting</li><li>Repairs</li><li>Preventive maintenance</li></ul>
+                </div>
+              </article>
+
+              <article class="feed">
+                <span class="feed__node" aria-hidden="true"></span><span class="feed__wire" aria-hidden="true"></span>
+                <div class="feed__card">
+                  <div class="feed__head"><span class="feed__icon"><i class="fa-solid fa-diagram-project"></i></span></div>
+                  <h3>Project Execution &amp; Commissioning</h3>
+                  <p>We have successfully completed many projects, including large-scale installations and industrial setups. Our team handles the entire lifecycle of your electrical project — from conceptualization and design to installation and commissioning.</p>
+                  <ul class="feed__tags"><li>Design</li><li>Installation</li><li>Commissioning</li></ul>
+                </div>
+              </article>
+
+              <article class="feed">
+                <span class="feed__node" aria-hidden="true"></span><span class="feed__wire" aria-hidden="true"></span>
+                <div class="feed__card">
+                  <div class="feed__head"><span class="feed__icon"><i class="fa-solid fa-shield-halved"></i></span></div>
+                  <h3>Safety and Quality First</h3>
+                  <p>Our commitment to quality is reflected in the materials we use and the meticulous attention we give to each project. We believe in no compromise when it comes to safety, performance and customer satisfaction.</p>
+                  <ul class="feed__tags"><li>Quality materials</li><li>Safety</li><li>Performance</li></ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER — busbar divider, circuit background, live status bar
+  ====================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="busbars" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    <svg class="footer-circuit" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 H300 L360 180 H620 L660 140 H900"/>
+      <path d="M1440 80 H1180 L1120 140 H980"/>
+      <path d="M0 420 H220 L280 360 H520"/>
+      <path d="M1440 440 H1100 L1050 390 H820 L780 430 H640"/>
+    </svg>
+
+    <div class="container-xl footer-main">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="footer-logo">
+          <p class="footer-tag">Design, manufacturing and servicing of electrical control &amp; power panels.</p>
+          <p class="footer-motto">Your Necessity is Our Priority.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn" data-magnetic><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Facebook" data-magnetic><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram" data-magnetic><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/919998433224" aria-label="WhatsApp" data-magnetic><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-h">Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><span data-text="Home">Home</span></a></li>
+            <li><a href="about.html"><span data-text="About Us">About Us</span></a></li>
+            <li><a href="blog.html"><span data-text="Blog">Blog</span></a></li>
+            <li><a href="contact.html"><span data-text="Contact">Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h4 class="footer-h">Panels</h4>
+          <ul class="footer-links">
+            <li><a href="product-detail.html?product=apfc"><span data-text="APFC Panel">APFC Panel</span></a></li>
+            <li><a href="product-detail.html?product=pcc"><span data-text="PCC Panel">PCC Panel</span></a></li>
+            <li><a href="product-detail.html?product=mcc"><span data-text="MCC Panel">MCC Panel</span></a></li>
+            <li><a href="product-detail.html?product=pdb"><span data-text="PDB Panel">PDB Panel</span></a></li>
+            <li><a href="product-detail.html?product=plc"><span data-text="PLC Panel">PLC Panel</span></a></li>
+            <li><a href="product-detail.html?product=hvac"><span data-text="HVAC Panel">HVAC Panel</span></a></li>
+            <li><a href="product-detail.html?product=vfd"><span data-text="VFD Panel">VFD Panel</span></a></li>
+            <li><a href="product-detail.html?product=busduct"><span data-text="LT Busduct">LT Busduct</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+          <h4 class="footer-h">Reach Us</h4>
+          <div class="contact-tiles">
+            <a class="contact-tile" href="https://maps.google.com/?q=Wings+Business+Hub+Makarpura+Vadodara" target="_blank" rel="noopener">
+              <i class="bi bi-geo-alt"></i>
+              <span><small>Visit</small>102, Wings Business Hub, Makarpura, Vadodara, Gujarat 390010</span>
+            </a>
+            <button class="contact-tile" type="button" data-copy="+91 99984 33224">
+              <i class="bi bi-telephone"></i>
+              <span><small>Call · tap to copy</small>+91 99984 33224 <br>+91 93168 74546</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+            <button class="contact-tile" type="button" data-copy="info.ees59@gmail.com">
+              <i class="bi bi-envelope"></i>
+              <span><small>Email · tap to copy</small>info.ees59@gmail.com <br>evergreenelectrical59@gmail.com</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="container-xl status-bar__inner">
+        <span class="status-item"><span class="led"></span>Vadodara, IN · <span id="clock">--:--</span> IST</span>
+        <!-- <span class="status-item status-item--wave" aria-hidden="true">
+          <svg viewBox="0 0 120 24"><path id="sineWave" d="M0 12 Q 7.5 0 15 12 T 30 12 T 45 12 T 60 12 T 75 12 T 90 12 T 105 12 T 120 12"/></svg>
+          <span>415 V · 50 Hz</span>
+        </span> -->
+        <span class="status-item">© <span id="year">2026</span> Evergreen Electrical Services</span>
+        <span class="status-item">Made in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       BACK TO TOP — pull-cord plug
+  ====================================================== -->
+  <button class="pull-cord" id="pullCord" type="button" aria-label="Back to top">
+    <span class="pull-cord__cable" id="pullCable"></span>
+    <span class="pull-cord__plug">
+      <svg viewBox="0 0 60 84" aria-hidden="true">
+        <rect class="plug-tail" x="24" y="0" width="12" height="18" rx="3"/>
+        <path class="plug-body" d="M2 40C2 24 14 14 30 14s28 10 28 26v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
+        <path class="plug-bolt" d="M34 24 22 46h8l-3 16 13-23h-8l4-15z"/>
+        <rect class="plug-pin" x="17" y="68" width="6" height="16" rx="2"/>
+        <rect class="plug-pin" x="37" y="68" width="6" height="16" rx="2"/>
+      </svg>
+      <span class="pull-cord__pct" id="pullPct">0%</span>
+    </span>
+    <span class="pull-cord__hint">Pull to top</span>
+  </button>
+
+  <div class="toast-eg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/inner.js" defer></script>
+</body>
+</html>

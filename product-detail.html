@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Evergreen Electrical Services</title>
+  <meta name="description" content="Electrical control and power panels by Evergreen Electrical Services — features, benefits and FAQs.">
+  <meta name="theme-color" content="#61A01E">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (panel icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <!-- Lenis smooth scroll -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/inner.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="inner-page">
+
+  <!-- Custom cursor (desktop) -->
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <!-- =====================================================
+       HEADER — floating capsule + magnetic indicator + mega menu
+  ====================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-shell" id="headerShell">
+      <a class="brand" href="index.html" aria-label="Evergreen Electrical Services – Home">
+        <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo brand__logo--light">
+        <img src="assets/images/logo.png" alt="" aria-hidden="true" class="brand__logo brand__logo--dark">
+      </a>
+
+      <nav class="main-nav d-none d-lg-block" aria-label="Main">
+        <ul class="main-nav__list" id="mainNav">
+          <span class="main-nav__indicator" id="navIndicator" aria-hidden="true"></span>
+          <li><a class="nav-roll" href="index.html"><span data-text="Home">Home</span></a></li>
+          <li><a class="nav-roll" href="about.html"><span data-text="About">About</span></a></li>
+          <li class="has-mega">
+            <button class="nav-roll nav-roll--btn is-active" id="megaToggle" type="button" aria-expanded="false" aria-controls="megaMenu">
+              <span data-text="Products">Products</span><i class="bi bi-chevron-down nav-caret"></i>
+            </button>
+          </li>
+          <li><a class="nav-roll" href="blog.html"><span data-text="Blog">Blog</span></a></li>
+          <li><a class="nav-roll" href="contact.html"><span data-text="Contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919998433224" class="call-pill" data-magnetic>
+          <span class="call-pill__icon"><i class="bi bi-telephone-fill"></i></span>
+          <span class="call-pill__text"><small>Call an engineer</small>+91 99984 33224</span>
+        </a>
+        <button class="burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mega menu -->
+      <div class="mega" id="megaMenu" role="region" aria-label="Products">
+        <div class="mega__inner">
+          <div class="mega__list" role="list">
+            <span class="mega__label">Panel families</span>
+            <a role="listitem" class="mega-link is-current" href="product-detail.html?product=apfc" data-img="assets/images/products/apfc.jpg" data-title="APFC Panel" data-desc="Automatic power factor correction that cuts electricity costs and avoids utility penalties."><span class="mega-link__code">APFC</span><span class="mega-link__name">Automatic Power Factor Correction</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=pcc" data-img="assets/images/products/pcc.jpg" data-title="PCC Panel" data-desc="Centralised, heavy-duty distribution for high-capacity industrial and commercial power."><span class="mega-link__code">PCC</span><span class="mega-link__name">Power Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=mcc" data-img="assets/images/products/mcc.jpg" data-title="MCC Panel" data-desc="Control and protection for every motor — DOL, Star-Delta and VFD starters."><span class="mega-link__code">MCC</span><span class="mega-link__name">Motor Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=pdb" data-img="assets/images/products/pdb.jpg" data-title="PDB Panel" data-desc="Safe, efficient power distribution from the main supply to every circuit."><span class="mega-link__code">PDB</span><span class="mega-link__name">Power Distribution Board</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=plc" data-img="assets/images/products/plc.jpg" data-title="PLC Panel" data-desc="Automation panels with SCADA and HMI integration for reliable process control."><span class="mega-link__code">PLC</span><span class="mega-link__name">Programmable Logic Controller</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=hvac" data-img="assets/images/products/hvac.jpg" data-title="HVAC Panel" data-desc="Control, monitoring and optimisation for heating, ventilation and air conditioning."><span class="mega-link__code">HVAC</span><span class="mega-link__name">Heating, Ventilation &amp; AC</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=vfd" data-img="assets/images/products/vfd.jpg" data-title="VFD Panel" data-desc="Precise motor speed and torque control for lower energy use and less wear."><span class="mega-link__code">VFD</span><span class="mega-link__name">Variable Frequency Drive</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=busduct" data-img="assets/images/products/busduct.jpg" data-title="LT Busduct System" data-desc="A compact, energy-efficient alternative to cable-based LT distribution."><span class="mega-link__code">LT</span><span class="mega-link__name">LT Busduct System</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <div class="mega__preview">
+            <div class="mega__img">
+              <img src="assets/images/products/apfc.jpg" alt="" id="megaImg">
+              <span class="mega__scan" aria-hidden="true"></span>
+            </div>
+            <div class="mega__copy">
+              <h4 id="megaTitle">APFC Panel</h4>
+              <p id="megaDesc">Automatic power factor correction that cuts electricity costs and avoids utility penalties.</p>
+              <a href="product-detail.html?product=apfc" class="power-btn power-btn--sm" id="megaLink">
+                <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+                <span class="power-btn__text">Explore panel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mega__foot">
+          <span><i class="bi bi-lightning-charge-fill"></i> Every panel is customisable &amp; scalable to your load.</span>
+          <a href="index.html#products" class="link-arrow link-arrow--light">View all products <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="offcanvas offcanvas-end mobile-nav" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo" id="mobileNavLabel">
+      <button type="button" class="mobile-nav__close" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="mobile-nav__list">
+        <li><a href="index.html"><small>01</small>Home</a></li>
+        <li><a href="about.html"><small>02</small>About</a></li>
+        <li>
+          <button class="mobile-nav__sub-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileProducts" aria-expanded="false"><span><small>03</small>Products</span><i class="bi bi-plus-lg"></i></button>
+          <div class="collapse" id="mobileProducts">
+            <ul class="mobile-nav__sub">
+              <li><a href="product-detail.html?product=apfc">APFC Panel</a></li>
+              <li><a href="product-detail.html?product=pcc">PCC Panel</a></li>
+              <li><a href="product-detail.html?product=mcc">MCC Panel</a></li>
+              <li><a href="product-detail.html?product=pdb">PDB Panel</a></li>
+              <li><a href="product-detail.html?product=plc">PLC Panel</a></li>
+              <li><a href="product-detail.html?product=hvac">HVAC Panel</a></li>
+              <li><a href="product-detail.html?product=vfd">VFD Panel</a></li>
+              <li><a href="product-detail.html?product=busduct">LT Busduct System</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="blog.html"><small>04</small>Blog</a></li>
+        <li><a href="contact.html"><small>05</small>Contact</a></li>
+      </ul>
+      <div class="mobile-nav__contact">
+        <a href="tel:+919998433224"><i class="bi bi-telephone"></i> +91 99984 33224</a>
+        <a href="mailto:info.ees59@gmail.com"><i class="bi bi-envelope"></i> info.ees59@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =====================================================
+         PAGE BANNER + BREADCRUMB (same on every inner page)
+    ====================================================== -->
+    <section class="pagehead" data-page="product">
+      <div class="pagehead__bg" aria-hidden="true">
+        <svg class="pagehead__traces" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+          <g class="trace-base"><path d="M1440 90 H1210 L1160 140 H1020"/><path d="M1440 470 H1340 L1300 430 H1220"/><path d="M0 60 H70 L100 90"/></g>
+          <g class="trace-pulse"><path d="M1440 90 H1210 L1160 140 H1020"/><path d="M1440 470 H1340 L1300 430 H1220"/><path d="M0 60 H70 L100 90"/></g>
+          <g class="trace-nodes"><circle cx="1020" cy="140" r="4"/><circle cx="1220" cy="430" r="4"/><circle cx="100" cy="90" r="4"/></g>
+        </svg>
+        <span class="pagehead__ghost" data-bind-ghost>APFC</span>
+      </div>
+
+      <div class="container-xl pagehead__inner">
+        <div class="pagehead__main">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol class="crumbs__list">
+          <li class="crumbs__item"><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+          <li class="crumbs__item"><a href="index.html#products"><span>Products</span></a></li>
+          <li class="crumbs__item is-current" aria-current="page"><span class="crumbs__pill"><span class="crumbs__led" aria-hidden="true"></span><span data-bind-crumb>Product</span></span></li>
+            </ol>
+          </nav>
+          <h1 class="pagehead__title"><span data-bind="name">Product</span></h1>
+          <p class="pagehead__sub"><span data-bind="tagline"></span></p>
+        </div>
+
+        <aside class="nameplate" aria-label="Page details">
+          <span class="nameplate__screw nameplate__screw--tl"></span><span class="nameplate__screw nameplate__screw--tr"></span>
+          <span class="nameplate__screw nameplate__screw--bl"></span><span class="nameplate__screw nameplate__screw--br"></span>
+          <div class="nameplate__top">
+            <img src="assets/images/logo.png" alt="" class="nameplate__logo">
+            <span class="nameplate__label">Rating plate</span>
+          </div>
+          <dl class="nameplate__rows">
+            <div><dt>Code</dt><dd><span data-bind="code">—</span></dd></div>
+            <div><dt>Type</dt><dd><span data-bind="fullName">—</span></dd></div>
+            <div><dt>Enclosure</dt><dd><span data-bind="ratingsText">—</span></dd></div>
+            <div><dt>Build</dt><dd>Customisable &amp; scalable</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="busbars pagehead__bus" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    </section>
+
+    <!-- =====================================================
+         PRODUCT DETAIL — the DESIGN lives here.
+         All text/images come from js/products-data.js and are
+         filled in by js/product-detail.js using:
+           data-bind="field"   → text of that field
+           data-bind-src       → product image
+           <template id="…">   → repeated items (features, benefits, FAQs, related)
+    ====================================================== -->
+
+    <!-- Sticky section switcher -->
+    <nav class="pd-tabs" aria-label="Product sections">
+      <div class="container-xl">
+        <div class="pd-tabs__bar">
+          <span class="pd-tabs__code"><span class="led"></span><span data-bind="code">—</span></span>
+          <ul class="pd-tabs__list" id="pdTabs">
+            <li><a href="#overview" class="is-active">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#related">Related</a></li>
+          </ul>
+          <a href="contact.html" class="pd-tabs__cta" data-bind-quote>Get a quote <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ---------- OVERVIEW: short description ---------- -->
+    <section class="pd-overview section-pad" id="overview" data-offset="150">
+      <div class="container-xl">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="pd-stage">
+              <span class="pd-stage__ghost" data-bind="code" aria-hidden="true"></span>
+              <span class="pd-stage__ring" aria-hidden="true"></span>
+              <span class="pd-stage__scan" aria-hidden="true"></span>
+              <img src="" alt="" class="pd-stage__img" data-bind-src>
+              <span class="pd-stage__tag"><span class="led"></span><span data-bind="code"></span> · ONLINE</span>
+              <ul class="pd-stage__ratings" data-bind-ratings aria-label="Enclosure ratings"></ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="eyebrow"><span class="led"></span>Overview</span>
+            <h2 class="pd-overview__title"><span data-bind="name"></span></h2>
+            <span class="pd-overview__full" data-bind="fullName"></span>
+            <p class="pd-overview__intro" data-bind="intro"></p>
+
+            <div class="pd-quick" aria-label="Highlights">
+              <div class="pd-quick__item"><b data-bind="featureCount">0</b><span>Key features</span></div>
+              <div class="pd-quick__item"><b data-bind="benefitCount">0</b><span>Core benefits</span></div>
+              <div class="pd-quick__item"><b data-bind="ratingsShort">Custom</b><span>Enclosure</span></div>
+            </div>
+
+            <div class="pd-overview__ctas">
+              <a href="contact.html" class="btn-eg" data-bind-quote data-magnetic><span class="btn-eg__fill"></span><span class="btn-eg__text">Request a Quote</span><i class="bi bi-arrow-right"></i></a>
+              <a href="tel:+919998433224" class="btn-eg btn-eg--outline" data-magnetic><span class="btn-eg__fill"></span><span class="btn-eg__text">Call an Engineer</span><i class="bi bi-telephone"></i></a>
+            </div>
+
+            <div class="pd-switch">
+              <span class="pd-switch__label">Other panel families</span>
+              <div class="pd-switch__list" id="pdSwitch"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- FEATURES ----------
+         Editorial list: any number of items flows into two columns. -->
+    <section class="pd-features" id="features" data-offset="150" data-header-dark>
+      <div class="container-xl">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="pd-features__intro">
+              <span class="eyebrow eyebrow--light"><span class="led"></span>Key Features</span>
+              <h2 class="section-title section-title--light">What’s inside the <em data-bind="code"></em> panel.</h2>
+              <p class="pd-features__sub">Every feature can be specified to suit your load and site.</p>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <ul class="feat-list" id="featureGrid"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- BENEFITS ----------
+         One flowing statement: benefits wrap naturally, whatever the count. -->
+    <section class="pd-benefits" id="benefits" data-offset="150">
+      <div class="container-xl">
+        <div class="pd-benefits__head">
+          <div>
+            <span class="eyebrow"><span class="led"></span>Benefits</span>
+            <h2 class="section-title">Why it <em>pays off.</em></h2>
+          </div>
+          <p class="pd-benefits__sub">What the <span data-bind="name"></span> delivers on site, day after day.</p>
+        </div>
+
+        <ul class="ben-flow" id="benefitList"></ul>
+
+        <div class="help-strip">
+          <p class="help-strip__q" data-bind="question"></p>
+          <a href="contact.html" class="power-btn" data-bind-quote>
+            <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+            <span class="power-btn__text">Talk to our engineers</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- FAQS ---------- -->
+    <section class="pd-faqs section-pad" id="faqs" data-offset="150">
+      <div class="container-xl">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <span class="eyebrow"><span class="led"></span>FAQs</span>
+            <h2 class="section-title">Questions, <em>answered.</em></h2>
+            <p class="section-sub">Can’t find what you need? Our engineers are a call away.</p>
+            <a href="tel:+919998433224" class="pd-faqs__call"><i class="fa-solid fa-phone"></i><span><small>Call us</small>+91 99984 33224</span></a>
+          </div>
+          <div class="col-lg-8">
+            <div class="faq" id="faqList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- RELATED ---------- -->
+    <section class="pd-related section-pad" id="related" data-offset="150">
+      <div class="container-xl">
+        <div class="pd-head">
+          <div>
+            <span class="eyebrow"><span class="led"></span>Related Panels</span>
+            <h2 class="section-title">You may also <em>need.</em></h2>
+          </div>
+          <a href="index.html#products" class="power-btn power-btn--dark">
+            <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+            <span class="power-btn__text">All panels</span>
+          </a>
+        </div>
+        <div class="row g-4" id="relatedGrid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TEMPLATES (design for repeated items)
+    ====================================================== -->
+    <template id="tplFeature">
+      <li class="feat">
+        <h3 class="feat__title" data-field="title"></h3>
+        <p class="feat__note" data-field="note"></p>
+      </li>
+    </template>
+
+    <template id="tplBenefit">
+      <li class="ben">
+        <span class="ben__title" data-field="title"></span>
+        <span class="ben__note" data-field="note"></span>
+      </li>
+    </template>
+
+    <template id="tplFaq">
+      <div class="faq__item">
+        <h3 class="faq__h">
+          <button class="faq__q" type="button" aria-expanded="false">
+            <span class="faq__text" data-field="q"></span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="faq__a" role="region"><div><p data-field="a"></p></div></div>
+      </div>
+    </template>
+
+    <template id="tplRelated">
+      <div class="col-md-6 col-lg-4">
+        <a class="rel-card" data-field="href">
+          <div class="rel-card__media"><img alt="" loading="lazy" data-field="img"><span class="rel-card__code" data-field="code"></span></div>
+          <div class="rel-card__body">
+            <h3 data-field="name"></h3>
+            <p data-field="tagline"></p>
+            <span class="rel-card__go">View panel <i class="bi bi-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </template>
+
+    <template id="tplSwitch">
+      <a class="pd-switch__chip" data-field="href"><span data-field="code"></span></a>
+    </template>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER — busbar divider, circuit background, live status bar
+  ====================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="busbars" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    <svg class="footer-circuit" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 H300 L360 180 H620 L660 140 H900"/>
+      <path d="M1440 80 H1180 L1120 140 H980"/>
+      <path d="M0 420 H220 L280 360 H520"/>
+      <path d="M1440 440 H1100 L1050 390 H820 L780 430 H640"/>
+    </svg>
+
+    <div class="container-xl footer-main">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="footer-logo">
+          <p class="footer-tag">Design, manufacturing and servicing of electrical control &amp; power panels.</p>
+          <p class="footer-motto">Your Necessity is Our Priority.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn" data-magnetic><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Facebook" data-magnetic><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram" data-magnetic><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/919998433224" aria-label="WhatsApp" data-magnetic><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-h">Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><span data-text="Home">Home</span></a></li>
+            <li><a href="about.html"><span data-text="About Us">About Us</span></a></li>
+            <li><a href="blog.html"><span data-text="Blog">Blog</span></a></li>
+            <li><a href="contact.html"><span data-text="Contact">Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h4 class="footer-h">Panels</h4>
+          <ul class="footer-links">
+            <li><a href="product-detail.html?product=apfc"><span data-text="APFC Panel">APFC Panel</span></a></li>
+            <li><a href="product-detail.html?product=pcc"><span data-text="PCC Panel">PCC Panel</span></a></li>
+            <li><a href="product-detail.html?product=mcc"><span data-text="MCC Panel">MCC Panel</span></a></li>
+            <li><a href="product-detail.html?product=pdb"><span data-text="PDB Panel">PDB Panel</span></a></li>
+            <li><a href="product-detail.html?product=plc"><span data-text="PLC Panel">PLC Panel</span></a></li>
+            <li><a href="product-detail.html?product=hvac"><span data-text="HVAC Panel">HVAC Panel</span></a></li>
+            <li><a href="product-detail.html?product=vfd"><span data-text="VFD Panel">VFD Panel</span></a></li>
+            <li><a href="product-detail.html?product=busduct"><span data-text="LT Busduct">LT Busduct</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+          <h4 class="footer-h">Reach Us</h4>
+          <div class="contact-tiles">
+            <a class="contact-tile" href="https://maps.google.com/?q=Wings+Business+Hub+Makarpura+Vadodara" target="_blank" rel="noopener">
+              <i class="bi bi-geo-alt"></i>
+              <span><small>Visit</small>102, Wings Business Hub, Makarpura, Vadodara, Gujarat 390010</span>
+            </a>
+            <button class="contact-tile" type="button" data-copy="+91 99984 33224">
+              <i class="bi bi-telephone"></i>
+              <span><small>Call · tap to copy</small>+91 99984 33224 <br>+91 93168 74546</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+            <button class="contact-tile" type="button" data-copy="info.ees59@gmail.com">
+              <i class="bi bi-envelope"></i>
+              <span><small>Email · tap to copy</small>info.ees59@gmail.com <br>evergreenelectrical59@gmail.com</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="container-xl status-bar__inner">
+        <span class="status-item"><span class="led"></span>Vadodara, IN · <span id="clock">--:--</span> IST</span>
+        <!-- <span class="status-item status-item--wave" aria-hidden="true">
+          <svg viewBox="0 0 120 24"><path id="sineWave" d="M0 12 Q 7.5 0 15 12 T 30 12 T 45 12 T 60 12 T 75 12 T 90 12 T 105 12 T 120 12"/></svg>
+          <span>415 V · 50 Hz</span>
+        </span> -->
+        <span class="status-item">© <span id="year">2026</span> Evergreen Electrical Services</span>
+        <span class="status-item">Made in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       BACK TO TOP — pull-cord plug
+  ====================================================== -->
+  <button class="pull-cord" id="pullCord" type="button" aria-label="Back to top">
+    <span class="pull-cord__cable" id="pullCable"></span>
+    <span class="pull-cord__plug">
+      <svg viewBox="0 0 60 84" aria-hidden="true">
+        <rect class="plug-tail" x="24" y="0" width="12" height="18" rx="3"/>
+        <path class="plug-body" d="M2 40C2 24 14 14 30 14s28 10 28 26v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
+        <path class="plug-bolt" d="M34 24 22 46h8l-3 16 13-23h-8l4-15z"/>
+        <rect class="plug-pin" x="17" y="68" width="6" height="16" rx="2"/>
+        <rect class="plug-pin" x="37" y="68" width="6" height="16" rx="2"/>
+      </svg>
+      <span class="pull-cord__pct" id="pullPct">0%</span>
+    </span>
+    <span class="pull-cord__hint">Pull to top</span>
+  </button>
+
+  <div class="toast-eg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/products-data.js" defer></script>
+  <script src="js/product-detail.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/inner.js" defer></script>
+</body>
+</html>
