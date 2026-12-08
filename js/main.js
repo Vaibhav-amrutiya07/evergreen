@@ -285,7 +285,8 @@
   function initHeaderTheme() {
     const dark = new Set();
     const apply = () => header.classList.toggle('on-light', dark.size === 0);
-    ['#hero', '#products', '#testimonials', '.site-footer'].forEach(sel => {
+    // hero is white now → only the logo-grey sections switch the header to dark glass
+    ['#products', '#testimonials', '.site-footer'].forEach(sel => {
       let el = $(sel); if (!el) return;
       // a pinned element's own box excludes its pin duration — use its spacer
       if (el.parentElement && el.parentElement.classList.contains('pin-spacer')) el = el.parentElement;
