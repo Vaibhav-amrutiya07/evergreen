@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How an APFC panel pays for itself | Evergreen Electrical Services</title>
+  <meta name="description" content="Why a low power factor quietly raises your electricity bill — and how an APFC panel with stepwise capacitor switching fixes it.">
+  <meta name="theme-color" content="#61A01E">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (panel icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <!-- Lenis smooth scroll -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/inner.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="inner-page">
+
+  <!-- Custom cursor (desktop) -->
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <!-- =====================================================
+       HEADER — floating capsule + magnetic indicator + mega menu
+  ====================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-shell" id="headerShell">
+      <a class="brand" href="index.html" aria-label="Evergreen Electrical Services – Home">
+        <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo brand__logo--light">
+        <img src="assets/images/logo.png" alt="" aria-hidden="true" class="brand__logo brand__logo--dark">
+      </a>
+
+      <nav class="main-nav d-none d-lg-block" aria-label="Main">
+        <ul class="main-nav__list" id="mainNav">
+          <span class="main-nav__indicator" id="navIndicator" aria-hidden="true"></span>
+          <li><a class="nav-roll" href="index.html"><span data-text="Home">Home</span></a></li>
+          <li><a class="nav-roll" href="about.html"><span data-text="About">About</span></a></li>
+          <li class="has-mega">
+            <button class="nav-roll nav-roll--btn" id="megaToggle" type="button" aria-expanded="false" aria-controls="megaMenu">
+              <span data-text="Products">Products</span><i class="bi bi-chevron-down nav-caret"></i>
+            </button>
+          </li>
+          <li><a class="nav-roll is-active" aria-current="page" href="blog.html"><span data-text="Blog">Blog</span></a></li>
+          <li><a class="nav-roll" href="contact.html"><span data-text="Contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919998433224" class="call-pill" data-magnetic>
+          <span class="call-pill__icon"><i class="bi bi-telephone-fill"></i></span>
+          <span class="call-pill__text"><small>Call an engineer</small>+91 99984 33224</span>
+        </a>
+        <button class="burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mega menu -->
+      <div class="mega" id="megaMenu" role="region" aria-label="Products">
+        <div class="mega__inner">
+          <div class="mega__list" role="list">
+            <span class="mega__label">Panel families</span>
+            <a role="listitem" class="mega-link is-current" href="product-detail.html?product=apfc" data-img="assets/images/products/apfc.jpg" data-title="APFC Panel" data-desc="Automatic power factor correction that cuts electricity costs and avoids utility penalties."><span class="mega-link__code">APFC</span><span class="mega-link__name">Automatic Power Factor Correction</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=pcc" data-img="assets/images/products/pcc.jpg" data-title="PCC Panel" data-desc="Centralised, heavy-duty distribution for high-capacity industrial and commercial power."><span class="mega-link__code">PCC</span><span class="mega-link__name">Power Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=mcc" data-img="assets/images/products/mcc.jpg" data-title="MCC Panel" data-desc="Control and protection for every motor — DOL, Star-Delta and VFD starters."><span class="mega-link__code">MCC</span><span class="mega-link__name">Motor Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=pdb" data-img="assets/images/products/pdb.jpg" data-title="PDB Panel" data-desc="Safe, efficient power distribution from the main supply to every circuit."><span class="mega-link__code">PDB</span><span class="mega-link__name">Power Distribution Board</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=plc" data-img="assets/images/products/plc.jpg" data-title="PLC Panel" data-desc="Automation panels with SCADA and HMI integration for reliable process control."><span class="mega-link__code">PLC</span><span class="mega-link__name">Programmable Logic Controller</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=hvac" data-img="assets/images/products/hvac.jpg" data-title="HVAC Panel" data-desc="Control, monitoring and optimisation for heating, ventilation and air conditioning."><span class="mega-link__code">HVAC</span><span class="mega-link__name">Heating, Ventilation &amp; AC</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=vfd" data-img="assets/images/products/vfd.jpg" data-title="VFD Panel" data-desc="Precise motor speed and torque control for lower energy use and less wear."><span class="mega-link__code">VFD</span><span class="mega-link__name">Variable Frequency Drive</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="product-detail.html?product=busduct" data-img="assets/images/products/busduct.jpg" data-title="LT Busduct System" data-desc="A compact, energy-efficient alternative to cable-based LT distribution."><span class="mega-link__code">LT</span><span class="mega-link__name">LT Busduct System</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <div class="mega__preview">
+            <div class="mega__img">
+              <img src="assets/images/products/apfc.jpg" alt="" id="megaImg">
+              <span class="mega__scan" aria-hidden="true"></span>
+            </div>
+            <div class="mega__copy">
+              <h4 id="megaTitle">APFC Panel</h4>
+              <p id="megaDesc">Automatic power factor correction that cuts electricity costs and avoids utility penalties.</p>
+              <a href="product-detail.html?product=apfc" class="power-btn power-btn--sm" id="megaLink">
+                <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+                <span class="power-btn__text">Explore panel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mega__foot">
+          <span><i class="bi bi-lightning-charge-fill"></i> Every panel is customisable &amp; scalable to your load.</span>
+          <a href="index.html#products" class="link-arrow link-arrow--light">View all products <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="offcanvas offcanvas-end mobile-nav" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo" id="mobileNavLabel">
+      <button type="button" class="mobile-nav__close" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="mobile-nav__list">
+        <li><a href="index.html"><small>01</small>Home</a></li>
+        <li><a href="about.html"><small>02</small>About</a></li>
+        <li>
+          <button class="mobile-nav__sub-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileProducts" aria-expanded="false"><span><small>03</small>Products</span><i class="bi bi-plus-lg"></i></button>
+          <div class="collapse" id="mobileProducts">
+            <ul class="mobile-nav__sub">
+              <li><a href="product-detail.html?product=apfc">APFC Panel</a></li>
+              <li><a href="product-detail.html?product=pcc">PCC Panel</a></li>
+              <li><a href="product-detail.html?product=mcc">MCC Panel</a></li>
+              <li><a href="product-detail.html?product=pdb">PDB Panel</a></li>
+              <li><a href="product-detail.html?product=plc">PLC Panel</a></li>
+              <li><a href="product-detail.html?product=hvac">HVAC Panel</a></li>
+              <li><a href="product-detail.html?product=vfd">VFD Panel</a></li>
+              <li><a href="product-detail.html?product=busduct">LT Busduct System</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="blog.html" class="is-active" aria-current="page"><small>04</small>Blog</a></li>
+        <li><a href="contact.html"><small>05</small>Contact</a></li>
+      </ul>
+      <div class="mobile-nav__contact">
+        <a href="tel:+919998433224"><i class="bi bi-telephone"></i> +91 99984 33224</a>
+        <a href="mailto:info.ees59@gmail.com"><i class="bi bi-envelope"></i> info.ees59@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+    <!-- =====================================================
+         PAGE BANNER + BREADCRUMB (same on every inner page)
+    ====================================================== -->
+    <section class="pagehead" data-page="article">
+      <div class="pagehead__bg" aria-hidden="true">
+        <svg class="pagehead__traces" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+          <g class="trace-base"><path d="M1440 90 H1210 L1160 140 H1020"/><path d="M1440 470 H1340 L1300 430 H1220"/><path d="M0 60 H70 L100 90"/></g>
+          <g class="trace-pulse"><path d="M1440 90 H1210 L1160 140 H1020"/><path d="M1440 470 H1340 L1300 430 H1220"/><path d="M0 60 H70 L100 90"/></g>
+          <g class="trace-nodes"><circle cx="1020" cy="140" r="4"/><circle cx="1220" cy="430" r="4"/><circle cx="100" cy="90" r="4"/></g>
+        </svg>
+        <span class="pagehead__ghost" data-bind-ghost>APFC</span>
+      </div>
+
+      <div class="container-xl pagehead__inner">
+        <div class="pagehead__main">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol class="crumbs__list">
+          <li class="crumbs__item"><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+          <li class="crumbs__item"><a href="blog.html"><span>Blog</span></a></li>
+          <li class="crumbs__item is-current" aria-current="page"><span class="crumbs__pill"><span class="crumbs__led" aria-hidden="true"></span><span data-bind-crumb>APFC Panel Guide</span></span></li>
+            </ol>
+          </nav>
+          <h1 class="pagehead__title">How an APFC panel <em>pays for itself</em></h1>
+          <p class="pagehead__sub">Why a low power factor quietly raises your electricity bill — and how automatic correction keeps it in check.</p>
+        </div>
+
+        <aside class="nameplate" aria-label="Page details">
+          <span class="nameplate__screw nameplate__screw--tl"></span><span class="nameplate__screw nameplate__screw--tr"></span>
+          <span class="nameplate__screw nameplate__screw--bl"></span><span class="nameplate__screw nameplate__screw--br"></span>
+          <div class="nameplate__top">
+            <img src="assets/images/logo.png" alt="" class="nameplate__logo">
+            <span class="nameplate__label">Rating plate</span>
+          </div>
+          <dl class="nameplate__rows">
+            <div><dt>Category</dt><dd>APFC</dd></div>
+            <div><dt>Published</dt><dd>Nov 2026</dd></div>
+            <div><dt>Reading time</dt><dd>5 min</dd></div>
+            <div><dt>Author</dt><dd>Evergreen Engineering</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="busbars pagehead__bus" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    </section>
+
+    <!-- =====================================================
+         BLOG DETAIL — 2/3 article · 1/3 related
+         NOTE: sample article — replace with the real post.
+    ====================================================== -->
+    <section class="bd section-pad">
+      <div class="container-xl">
+        <div class="row g-5">
+
+          <!-- ARTICLE (2/3) -->
+          <div class="col-lg-8">
+            <article class="article" id="article">
+              <figure class="article__cover" data-clip>
+                <img src="assets/images/blog-1.jpg" alt="Rows of breakers inside a distribution panel">
+              </figure>
+
+              <div class="article__meta">
+                <span class="article__tag">APFC</span>
+                <span><i class="fa-regular fa-calendar"></i>Nov 2026</span>
+                <span><i class="fa-regular fa-clock"></i>5 min read</span>
+                <span><i class="fa-regular fa-user"></i>Evergreen Engineering Team</span>
+              </div>
+
+              <div class="article__body" id="articleBody">
+                <p class="article__lead">If your electricity bill carries a power factor penalty, your plant is paying for power that never does any useful work. An Automatic Power Factor Correction (APFC) panel fixes that — automatically, every minute of the day.</p>
+
+                <h2 id="what-is-pf">What power factor actually means</h2>
+                <p>Motors, transformers and other inductive loads draw two kinds of power. <strong>Active power</strong> does the real work — turning shafts, running pumps, driving compressors. <strong>Reactive power</strong> is needed to build the magnetic fields those machines rely on, but it does no useful work of its own.</p>
+                <p>Power factor is the share of the total power that is doing useful work. The more reactive power your loads draw, the lower your power factor — and the more current flows through your cables, switchgear and transformer for the same output.</p>
+
+                <blockquote class="article__quote">
+                  <i class="fa-solid fa-quote-left"></i>
+                  <p>A low power factor doesn’t stop your machines — it just makes every part of the electrical system work harder for the same result.</p>
+                </blockquote>
+
+                <h2 id="why-it-costs">Why a low power factor costs you money</h2>
+                <ul class="article__list">
+                  <li><strong>Utility penalties.</strong> Many utilities charge extra when a consumer’s power factor falls below the limit they set.</li>
+                  <li><strong>Higher losses.</strong> Extra current means more heating in cables and transformers — energy you pay for and lose.</li>
+                  <li><strong>Voltage drop.</strong> Higher current causes larger voltage drops, which can affect sensitive equipment.</li>
+                  <li><strong>Less spare capacity.</strong> Cables and transformers fill up with current that isn’t doing useful work.</li>
+                </ul>
+
+                <h2 id="how-apfc-works">How an APFC panel fixes it</h2>
+                <p>Capacitors supply reactive power locally, so it no longer has to be drawn from the grid. The challenge is that your load changes through the day — so a fixed capacitor bank is either too small at peak or too large at light load.</p>
+                <p>An APFC panel solves this with <strong>stepwise capacitor switching</strong>. A controller continuously monitors the power factor and switches high-quality capacitor steps in and out to keep it corrected as the load changes.</p>
+
+                <figure class="article__figure">
+                  <img src="assets/images/products/apfc.jpg" alt="APFC panel with capacitor banks" loading="lazy">
+                  <figcaption>Capacitor steps inside an APFC panel are switched automatically as the load changes.</figcaption>
+                </figure>
+
+                <h2 id="what-to-look-for">What to look for in an APFC panel</h2>
+                <div class="article__grid">
+                  <div class="spec"><i class="fa-solid fa-stairs"></i><b>Stepwise switching</b><span>Steps sized to follow your real load profile.</span></div>
+                  <div class="spec"><i class="fa-solid fa-car-battery"></i><b>Quality capacitors</b><span>The heart of the panel — and of its service life.</span></div>
+                  <div class="spec"><i class="fa-solid fa-shield-halved"></i><b>Protection</b><span>Overvoltage and overcurrent protection built in.</span></div>
+                  <div class="spec"><i class="fa-solid fa-wave-square"></i><b>Detuned reactors</b><span>An option for sites with harmonic-rich loads such as drives.</span></div>
+                </div>
+
+                <h2 id="the-payoff">The payoff</h2>
+                <p>With the power factor held steady, penalty charges stop, losses fall, voltage is more stable and your equipment runs cooler for longer. Because the panel is customizable and scalable, it can also grow as your plant adds load.</p>
+
+              </div>
+
+              <nav class="article__nav" aria-label="More articles">
+                <a href="blog-detail.html" class="article__nav-link">
+                  <small><i class="bi bi-arrow-left"></i> Previous</small>
+                  <span>A preventive maintenance checklist for LT panels</span>
+                </a>
+                <a href="blog-detail.html" class="article__nav-link article__nav-link--next">
+                  <small>Next <i class="bi bi-arrow-right"></i></small>
+                  <span>PCC vs MCC: which panel does your plant need?</span>
+                </a>
+              </nav>
+            </article>
+          </div>
+
+          <!-- SIDEBAR (1/3) -->
+          <div class="col-lg-4">
+            <aside class="bd-side">
+              <div class="side-box">
+                <h4 class="side-box__h"><i class="fa-solid fa-book-open"></i>Related articles</h4>
+                <ul class="rel-posts">
+                  <li><a href="blog-detail.html" class="rel-post">
+                    <span class="rel-post__img"><img src="assets/images/products/mcc.jpg" alt="" loading="lazy"></span>
+                    <span class="rel-post__txt"><small>Guide · Oct 2026</small><b>PCC vs MCC: which panel does your plant need?</b></span>
+                  </a></li>
+                  <li><a href="blog-detail.html" class="rel-post">
+                    <span class="rel-post__img"><img src="assets/images/products/busduct.jpg" alt="" loading="lazy"></span>
+                    <span class="rel-post__txt"><small>Standards · Sep 2026</small><b>IP42, IP54 or IP65? Choosing an enclosure rating</b></span>
+                  </a></li>
+                  <li><a href="blog-detail.html" class="rel-post">
+                    <span class="rel-post__img"><img src="assets/images/products/vfd.jpg" alt="" loading="lazy"></span>
+                    <span class="rel-post__txt"><small>Guide · Jun 2026</small><b>VFD panels: matching motor speed to the load</b></span>
+                  </a></li>
+                  <li><a href="blog-detail.html" class="rel-post">
+                    <span class="rel-post__img"><img src="assets/images/products/pdb.jpg" alt="" loading="lazy"></span>
+                    <span class="rel-post__txt"><small>Maintenance · Aug 2026</small><b>A preventive maintenance checklist for LT panels</b></span>
+                  </a></li>
+                </ul>
+              </div>
+
+              <div class="side-cta">
+                <img src="assets/images/products/apfc.jpg" alt="" class="side-cta__img" loading="lazy">
+                <span class="eyebrow eyebrow--light"><span class="led"></span>APFC Panel</span>
+                <h4>Stop paying power factor penalties.</h4>
+                <a href="product-detail.html?product=apfc" class="power-btn">
+                  <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+                  <span class="power-btn__text">View the panel</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER — busbar divider, circuit background, live status bar
+  ====================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="busbars" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    <svg class="footer-circuit" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 H300 L360 180 H620 L660 140 H900"/>
+      <path d="M1440 80 H1180 L1120 140 H980"/>
+      <path d="M0 420 H220 L280 360 H520"/>
+      <path d="M1440 440 H1100 L1050 390 H820 L780 430 H640"/>
+    </svg>
+
+    <div class="container-xl footer-main">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="footer-logo">
+          <p class="footer-tag">Design, manufacturing and servicing of electrical control &amp; power panels.</p>
+          <p class="footer-motto">Your Necessity is Our Priority.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn" data-magnetic><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Facebook" data-magnetic><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram" data-magnetic><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/919998433224" aria-label="WhatsApp" data-magnetic><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-h">Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><span data-text="Home">Home</span></a></li>
+            <li><a href="about.html"><span data-text="About Us">About Us</span></a></li>
+            <li><a href="blog.html"><span data-text="Blog">Blog</span></a></li>
+            <li><a href="contact.html"><span data-text="Contact">Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h4 class="footer-h">Panels</h4>
+          <ul class="footer-links">
+            <li><a href="product-detail.html?product=apfc"><span data-text="APFC Panel">APFC Panel</span></a></li>
+            <li><a href="product-detail.html?product=pcc"><span data-text="PCC Panel">PCC Panel</span></a></li>
+            <li><a href="product-detail.html?product=mcc"><span data-text="MCC Panel">MCC Panel</span></a></li>
+            <li><a href="product-detail.html?product=pdb"><span data-text="PDB Panel">PDB Panel</span></a></li>
+            <li><a href="product-detail.html?product=plc"><span data-text="PLC Panel">PLC Panel</span></a></li>
+            <li><a href="product-detail.html?product=hvac"><span data-text="HVAC Panel">HVAC Panel</span></a></li>
+            <li><a href="product-detail.html?product=vfd"><span data-text="VFD Panel">VFD Panel</span></a></li>
+            <li><a href="product-detail.html?product=busduct"><span data-text="LT Busduct">LT Busduct</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+          <h4 class="footer-h">Reach Us</h4>
+          <div class="contact-tiles">
+            <a class="contact-tile" href="https://maps.google.com/?q=Wings+Business+Hub+Makarpura+Vadodara" target="_blank" rel="noopener">
+              <i class="bi bi-geo-alt"></i>
+              <span><small>Visit</small>102, Wings Business Hub, Makarpura, Vadodara, Gujarat 390010</span>
+            </a>
+            <button class="contact-tile" type="button" data-copy="+91 99984 33224">
+              <i class="bi bi-telephone"></i>
+              <span><small>Call · tap to copy</small>+91 99984 33224 <br>+91 93168 74546</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+            <button class="contact-tile" type="button" data-copy="info.ees59@gmail.com">
+              <i class="bi bi-envelope"></i>
+              <span><small>Email · tap to copy</small>info.ees59@gmail.com <br>evergreenelectrical59@gmail.com</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="container-xl status-bar__inner">
+        <span class="status-item"><span class="led"></span>Vadodara, IN · <span id="clock">--:--</span> IST</span>
+        <!-- <span class="status-item status-item--wave" aria-hidden="true">
+          <svg viewBox="0 0 120 24"><path id="sineWave" d="M0 12 Q 7.5 0 15 12 T 30 12 T 45 12 T 60 12 T 75 12 T 90 12 T 105 12 T 120 12"/></svg>
+          <span>415 V · 50 Hz</span>
+        </span> -->
+        <span class="status-item">© <span id="year">2026</span> Evergreen Electrical Services</span>
+        <span class="status-item">Made in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       BACK TO TOP — pull-cord plug
+  ====================================================== -->
+  <button class="pull-cord" id="pullCord" type="button" aria-label="Back to top">
+    <span class="pull-cord__cable" id="pullCable"></span>
+    <span class="pull-cord__plug">
+      <svg viewBox="0 0 60 84" aria-hidden="true">
+        <rect class="plug-tail" x="24" y="0" width="12" height="18" rx="3"/>
+        <path class="plug-body" d="M2 40C2 24 14 14 30 14s28 10 28 26v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
+        <path class="plug-bolt" d="M34 24 22 46h8l-3 16 13-23h-8l4-15z"/>
+        <rect class="plug-pin" x="17" y="68" width="6" height="16" rx="2"/>
+        <rect class="plug-pin" x="37" y="68" width="6" height="16" rx="2"/>
+      </svg>
+      <span class="pull-cord__pct" id="pullPct">0%</span>
+    </span>
+    <span class="pull-cord__hint">Pull to top</span>
+  </button>
+
+  <div class="toast-eg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/inner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evergreen Electrical Services | Electrical Control &amp; Power Panel Manufacturer, Vadodara</title>
+  <meta name="description" content="Evergreen Electrical Services designs, manufactures and services APFC, PCC, MCC, PDB, PLC, HVAC, VFD panels and LT Busduct systems. 10+ years of industry experience. Vadodara, Gujarat.">
+  <meta name="theme-color" content="#141613">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Font Awesome (panel icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <!-- Lenis smooth scroll -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js module map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- =====================================================
+       PRELOADER — 3D logo mark assembles, panel doors open
+  ====================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__door preloader__door--left"><span class="preloader__seam"></span></div>
+    <div class="preloader__door preloader__door--right"><span class="preloader__seam"></span></div>
+
+    <div class="preloader__center">
+      <div class="preloader__stage">
+        <canvas id="preloaderCanvas"></canvas>
+        <img src="assets/images/logo-light.png" alt="" class="preloader__fallback">
+      </div>
+
+      <div class="preloader__brand">
+        <span class="preloader__word" id="preloaderWord">EVERGREEN</span>
+        <span class="preloader__tag">Electrical Services</span>
+      </div>
+
+      <div class="preloader__meter">
+        <div class="preloader__status"><span class="led"></span><span id="preloaderStatus">Checking busbars</span></div>
+      </div>
+    </div>
+
+    <div class="preloader__phases" aria-hidden="true">
+      <span class="preloader__phase"><i class="ph ph--r"></i><b>R</b></span>
+      <span class="preloader__phase"><i class="ph ph--y"></i><b>Y</b></span>
+      <span class="preloader__phase"><i class="ph ph--b"></i><b>B</b></span>
+    </div>
+  </div>
+  <span></span>
+  <!-- Custom cursor (desktop) -->
+  <div class="cursor is-hidden" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label"></span></span></div>
+
+  <!-- =====================================================
+       HEADER — floating capsule + magnetic indicator + mega menu
+  ====================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-shell" id="headerShell">
+      <a class="brand" href="index.html" aria-label="Evergreen Electrical Services – Home">
+        <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo brand__logo--light">
+        <img src="assets/images/logo.png" alt="" aria-hidden="true" class="brand__logo brand__logo--dark">
+      </a>
+
+      <nav class="main-nav d-none d-lg-block" aria-label="Main">
+        <ul class="main-nav__list" id="mainNav">
+          <span class="main-nav__indicator" id="navIndicator" aria-hidden="true"></span>
+          <li><a class="nav-roll is-active" aria-current="page" href="index.html"><span data-text="Home">Home</span></a></li>
+          <li><a class="nav-roll" href="about.html"><span data-text="About">About</span></a></li>
+          <li class="has-mega">
+            <button class="nav-roll nav-roll--btn" id="megaToggle" type="button" aria-expanded="false" aria-controls="megaMenu">
+              <span data-text="Products">Products</span><i class="bi bi-chevron-down nav-caret"></i>
+            </button>
+          </li>
+          <li><a class="nav-roll" href="blog.html"><span data-text="Blog">Blog</span></a></li>
+          <li><a class="nav-roll" href="contact.html"><span data-text="Contact">Contact</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919998433224" class="call-pill" data-magnetic>
+          <span class="call-pill__icon"><i class="bi bi-telephone-fill"></i></span>
+          <span class="call-pill__text"><small>Call an engineer</small>+91 99984 33224</span>
+        </a>
+        <button class="burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <!-- Mega menu -->
+      <div class="mega" id="megaMenu" role="region" aria-label="Products">
+        <div class="mega__inner">
+          <div class="mega__list" role="list">
+            <span class="mega__label">Panel families</span>
+            <a role="listitem" class="mega-link is-current" href="products.html#apfc" data-img="assets/images/products/apfc.jpg" data-title="APFC Panel" data-desc="Automatic power factor correction that cuts electricity costs and avoids utility penalties."><span class="mega-link__code">APFC</span><span class="mega-link__name">Automatic Power Factor Correction</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#pcc" data-img="assets/images/products/pcc.jpg" data-title="PCC Panel" data-desc="Centralised, heavy-duty distribution for high-capacity industrial and commercial power."><span class="mega-link__code">PCC</span><span class="mega-link__name">Power Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#mcc" data-img="assets/images/products/mcc.jpg" data-title="MCC Panel" data-desc="Control and protection for every motor — DOL, Star-Delta and VFD starters."><span class="mega-link__code">MCC</span><span class="mega-link__name">Motor Control Center</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#pdb" data-img="assets/images/products/pdb.jpg" data-title="PDB Panel" data-desc="Safe, efficient power distribution from the main supply to every circuit."><span class="mega-link__code">PDB</span><span class="mega-link__name">Power Distribution Board</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#plc" data-img="assets/images/products/plc.jpg" data-title="PLC Panel" data-desc="Automation panels with SCADA and HMI integration for reliable process control."><span class="mega-link__code">PLC</span><span class="mega-link__name">Programmable Logic Controller</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#hvac" data-img="assets/images/products/hvac.jpg" data-title="HVAC Panel" data-desc="Control, monitoring and optimisation for heating, ventilation and air conditioning."><span class="mega-link__code">HVAC</span><span class="mega-link__name">Heating, Ventilation &amp; AC</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#vfd" data-img="assets/images/products/vfd.jpg" data-title="VFD Panel" data-desc="Precise motor speed and torque control for lower energy use and less wear."><span class="mega-link__code">VFD</span><span class="mega-link__name">Variable Frequency Drive</span><i class="bi bi-arrow-right"></i></a>
+            <a role="listitem" class="mega-link" href="products.html#busduct" data-img="assets/images/products/busduct.jpg" data-title="LT Busduct System" data-desc="A compact, energy-efficient alternative to cable-based LT distribution."><span class="mega-link__code">LT</span><span class="mega-link__name">LT Busduct System</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+
+          <div class="mega__preview">
+            <div class="mega__img">
+              <img src="assets/images/products/apfc.jpg" alt="" id="megaImg">
+              <span class="mega__scan" aria-hidden="true"></span>
+            </div>
+            <div class="mega__copy">
+              <h4 id="megaTitle">APFC Panel</h4>
+              <p id="megaDesc">Automatic power factor correction that cuts electricity costs and avoids utility penalties.</p>
+              <a href="products.html#apfc" class="power-btn power-btn--sm" id="megaLink">
+                <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+                <span class="power-btn__text">Explore panel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mega__foot">
+          <span><i class="bi bi-lightning-charge-fill"></i> Every panel is customisable &amp; scalable to your load.</span>
+          <a href="products.html" class="link-arrow link-arrow--light">View all products <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="offcanvas offcanvas-end mobile-nav" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="brand__logo" id="mobileNavLabel">
+      <button type="button" class="mobile-nav__close" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="mobile-nav__list">
+        <li><a href="index.html" class="is-active"><small>01</small>Home</a></li>
+        <li><a href="about.html"><small>02</small>About</a></li>
+        <li>
+          <button class="mobile-nav__sub-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileProducts" aria-expanded="false"><span><small>03</small>Products</span><i class="bi bi-plus-lg"></i></button>
+          <div class="collapse" id="mobileProducts">
+            <ul class="mobile-nav__sub">
+              <li><a href="products.html#apfc">APFC Panel</a></li>
+              <li><a href="products.html#pcc">PCC Panel</a></li>
+              <li><a href="products.html#mcc">MCC Panel</a></li>
+              <li><a href="products.html#pdb">PDB Panel</a></li>
+              <li><a href="products.html#plc">PLC Panel</a></li>
+              <li><a href="products.html#hvac">HVAC Panel</a></li>
+              <li><a href="products.html#vfd">VFD Panel</a></li>
+              <li><a href="products.html#busduct">LT Busduct System</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="blog.html"><small>04</small>Blog</a></li>
+        <li><a href="contact.html"><small>05</small>Contact</a></li>
+      </ul>
+      <div class="mobile-nav__contact">
+        <a href="tel:+919998433224"><i class="bi bi-telephone"></i> +91 99984 33224</a>
+        <a href="mailto:info.ees59@gmail.com"><i class="bi bi-envelope"></i> info.ees59@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =====================================================
+         HERO — scroll builds the 3D panel
+    ====================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <svg class="hero__traces" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g class="trace-base">
+            <path d="M0 220 H260 L320 280 H520"/>
+            <path d="M0 640 H180 L240 580 H420 L470 630 H640"/>
+            <path d="M1440 60 H1260 L1220 100 H1100"/>
+            <path d="M1440 880 H1300 L1260 840 H1140"/>
+            <path d="M260 900 V850 L300 810 H420"/>
+          </g>
+          <g class="trace-pulse">
+            <path d="M0 220 H260 L320 280 H520"/>
+            <path d="M0 640 H180 L240 580 H420 L470 630 H640"/>
+            <path d="M1440 60 H1260 L1220 100 H1100"/>
+            <path d="M1440 880 H1300 L1260 840 H1140"/>
+            <path d="M260 900 V850 L300 810 H420"/>
+          </g>
+          <g class="trace-nodes">
+            <circle cx="520" cy="280" r="4"/><circle cx="640" cy="630" r="4"/><circle cx="1100" cy="100" r="4"/><circle cx="1140" cy="840" r="4"/><circle cx="420" cy="810" r="4"/>
+          </g>
+        </svg>
+        <div class="hero__glow"></div>
+        <div class="hero__noise"></div>
+      </div>
+
+      <div class="container-xl hero__container">
+        <div class="row align-items-center g-0 hero__row">
+
+          <!-- LEFT: 3D panel -->
+          <div class="col-lg-6 hero__visual">
+            <div class="hero__canvas-wrap" id="panelStage">
+              <canvas id="panelCanvas" aria-label="3D electrical panel being assembled" role="img"></canvas>
+
+              <!-- callouts pinned to 3D points -->
+              <div class="callout" data-anchor="enclosure"><span class="callout__dot"></span><span class="callout__line"></span><span class="callout__box"><b>CRCA Enclosure</b>IP42 · IP54 · IP65</span></div>
+              <div class="callout" data-anchor="busbar"><span class="callout__dot"></span><span class="callout__line"></span><span class="callout__box"><b>Busbar System</b>High conductivity · R Y B N</span></div>
+              <div class="callout callout--left" data-anchor="switchgear"><span class="callout__dot"></span><span class="callout__line"></span><span class="callout__box"><b>Switchgear</b>MCCB · Contactors · MCBs</span></div>
+              <div class="callout" data-anchor="wiring"><span class="callout__dot"></span><span class="callout__line"></span><span class="callout__box"><b>Precision Wiring</b>Ducted · Ferruled · Tested</span></div>
+              <div class="callout" data-anchor="meter"><span class="callout__dot"></span><span class="callout__line"></span><span class="callout__box"><b>Metering &amp; Monitoring</b>Live V · A · PF</span></div>
+
+              <div class="hero__hud" aria-hidden="true">
+                <span class="hud-corner hud-corner--tl"></span><span class="hud-corner hud-corner--tr"></span>
+                <span class="hud-corner hud-corner--bl"></span><span class="hud-corner hud-corner--br"></span>
+                <div class="hud-tag" id="hudTag">DWG-EES-001 · BLUEPRINT</div>
+              </div>
+              <div class="hero__fallback" aria-hidden="true"><img src="assets/images/products/pcc.jpg" alt=""></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: content -->
+          <div class="col-lg-6 hero__content">
+            <span class="eyebrow eyebrow--light hero-reveal"><span class="led"></span>Panel Engineering · Vadodara, India</span>
+            <h1 class="hero__title">
+              <span class="hero__line">Your Necessity</span>
+              <span class="hero__line">is Our <span class="shine">Priority.</span></span>
+            </h1>
+            <p class="hero__lead hero-reveal">
+              Control and power panels designed, built and commissioned in-house — engineered around your load, your plant and your standards.
+            </p>
+            <div class="hero__ctas hero-reveal">
+              <a href="#products" class="btn-eg" data-magnetic><span class="btn-eg__fill"></span><span class="btn-eg__text" data-text="Explore Our Panels">Explore Our Panels</span><i class="bi bi-arrow-right"></i></a>
+              <a href="contact.html" class="btn-eg btn-eg--ghost-light" data-magnetic><span class="btn-eg__fill"></span><span class="btn-eg__text" data-text="Get a Quote">Get a Quote</span></a>
+              <div class="spin-badge" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs><path id="badgeCircle" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+                  <text><textPath href="#badgeCircle">10+ YEARS · PANEL ENGINEERING · MADE IN INDIA ·</textPath></text>
+                </svg>
+                <i class="bi bi-lightning-charge-fill"></i>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-cue" aria-hidden="true">
+        <span class="mouse"><span></span></span>
+        <span class="mono-label">Scroll to assemble</span>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT — scroll-lit statement + bento
+    ====================================================== -->
+    <section class="about section-pad" id="about">
+      <div class="container-xl">
+        <div class="about__intro">
+          <p class="about__statement" id="statement">
+            For over a decade, Evergreen Electrical Services has designed, manufactured and serviced electrical control and power panels — delivering reliable solutions that keep industrial, commercial and residential sites <em>running safely, every single day.</em>
+          </p>
+        </div>
+
+        <div class="bento">
+          <!-- Image + years -->
+          <article class="bento__card bento__card--photo" data-tilt>
+            <div class="bento__photo"><img src="assets/images/about.jpg" alt="Control panel door with indicator lamps and selector switches" loading="lazy"></div>
+            <div class="bento__photo-overlay">
+              <span class="bento__big"><span data-count="10">0</span><sup>+</sup></span>
+              <span class="bento__caption">Years of industry experience</span>
+            </div>
+          </article>
+
+          <!-- Panel families -->
+          <article class="bento__card bento__card--dark" data-tilt>
+            <span class="bento__kicker">Panel families</span>
+            <span class="bento__big bento__big--green"><span data-count="8">0</span></span>
+            <div class="chip-cloud">
+              <span>APFC</span><span>PCC</span><span>MCC</span><span>PDB</span><span>PLC</span><span>HVAC</span><span>VFD</span><span>LT Busduct</span>
+            </div>
+          </article>
+
+          <!-- Protection rating -->
+          <article class="bento__card bento__card--rating" data-tilt>
+            <span class="bento__kicker">Enclosure protection</span>
+            <div class="ip-meter" aria-label="IP42 to IP65">
+              <span class="ip-meter__val">IP<b id="ipVal">42</b></span>
+              <div class="ip-meter__scale"><i></i><i></i><i></i><i></i></div>
+              <div class="ip-meter__labels"><span>42</span><span>54</span><span>55</span><span>65</span></div>
+            </div>
+          </article>
+
+          <!-- Sectors -->
+          <article class="bento__card bento__card--sectors" data-tilt>
+            <span class="bento__kicker">Built for every sector</span>
+            <ul class="sector-list">
+              <li><i class="bi bi-buildings"></i>Industrial</li>
+              <li><i class="bi bi-shop"></i>Commercial</li>
+              <li><i class="bi bi-house-door"></i>Residential</li>
+            </ul>
+          </article>
+
+          <!-- Promise -->
+          <article class="bento__card bento__card--green" data-tilt>
+            <i class="bi bi-shield-check bento__icon"></i>
+            <h3>No compromise on safety.</h3>
+            <p>Quality materials and meticulous attention on every project — from concept to commissioning.</p>
+            <a href="about.html" class="power-btn power-btn--dark">
+              <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+              <span class="power-btn__text">Our story</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRODUCTS — breaker-board selector
+    ====================================================== -->
+    <section class="products" id="products">
+      <div class="products__glow" aria-hidden="true"></div>
+      <div class="container-xl">
+        <div class="products__head">
+          <div>
+            <h2 class="section-title section-title--light" data-split>Engineered for <em>every load.</em></h2>
+          </div>
+        </div>
+
+        <div class="board" id="board">
+          <ul class="board__feeders" aria-label="Panel families">
+            <li><button class="feeder is-on" type="button" style="--i:0" aria-pressed="true" data-code="APFC" data-q="Q1" data-title="APFC Panel" data-desc="Automatically corrects power factor by controlling reactive power — lowering electricity costs and avoiding utility penalties." data-tags="Lower electricity bills|No utility penalties" data-href="products.html#apfc">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i></span><span class="feeder__name">APFC Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:1" aria-pressed="false" data-code="PCC" data-q="Q2" data-title="PCC Panel" data-desc="A heavy-duty power control centre that manages high-capacity distribution across industrial and commercial sites." data-tags="High-capacity distribution|Industrial & commercial" data-href="products.html#pcc">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-plug-circle-bolt"></i></span><span class="feeder__name">PCC Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:2" aria-pressed="false" data-code="MCC" data-q="Q3" data-title="MCC Panel" data-desc="Centralised control and protection for your motors — efficient operation, less downtime and safer systems." data-tags="DOL · Star-Delta · VFD starters|Less downtime" data-href="products.html#mcc">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-gears"></i></span><span class="feeder__name">MCC Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:3" aria-pressed="false" data-code="PDB" data-q="Q4" data-title="PDB Panel" data-desc="Distributes power from the main supply to every circuit, with built-in protection and control for safe load management." data-tags="Protected circuits|Safe load management" data-href="products.html#pdb">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></span><span class="feeder__name">PDB Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:4" aria-pressed="false" data-code="PLC" data-q="Q5" data-title="PLC Panel" data-desc="Automation panels with SCADA and HMI integration that keep machines and processes running reliably." data-tags="SCADA integration|HMI integration" data-href="products.html#plc">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span><span class="feeder__name">PLC Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:5" aria-pressed="false" data-code="HVAC" data-q="Q6" data-title="HVAC Panel" data-desc="Controls and optimises heating, ventilation and air-conditioning for better comfort and lower running costs." data-tags="Better comfort|Lower running cost" data-href="products.html#hvac">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-fan"></i></span><span class="feeder__name">HVAC Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:6" aria-pressed="false" data-code="VFD" data-q="Q7" data-title="VFD Panel" data-desc="Precise motor speed and torque control that saves energy and reduces mechanical stress on equipment." data-tags="Energy saving|Less mechanical wear" data-href="products.html#vfd">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-wave-square"></i></span><span class="feeder__name">VFD Panel</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+            <li><button class="feeder" type="button" style="--i:7" aria-pressed="false" data-code="LT" data-q="Q8" data-title="LT Busduct System" data-desc="A compact, flexible and energy-efficient alternative to cable-based low-voltage power distribution." data-tags="Compact|Cable alternative" data-href="products.html#busduct">
+              <span class="feeder__icon" aria-hidden="true"><i class="fa-solid fa-grip-lines"></i></span><span class="feeder__name">LT Busduct System</span><span class="feeder__sw" aria-hidden="true"></span>
+            </button></li>
+          </ul>
+
+          <div class="board__stage">
+            <div class="door">
+              <div class="door__plate"><span class="led"></span><span id="plateText">Q1 · APFC · ON</span></div>
+              <div class="shot is-on"><img src="assets/images/products/apfc.jpg" alt="APFC panel with capacitor banks" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/pcc.jpg" alt="Multi-section PCC panel line-up" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/mcc.jpg" alt="MCC panel with motor feeders" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/pdb.jpg" alt="Open PDB panel" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/plc.jpg" alt="PLC automation panels" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/hvac.jpg" alt="HVAC control panel" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/vfd.jpg" alt="VFD panel interior" loading="lazy"></div>
+              <div class="shot"><img src="assets/images/products/busduct.jpg" alt="LT busduct with phase busbars" loading="lazy"></div>
+            </div>
+            <div class="board__info" id="boardInfo">
+              <div>
+                <h3 id="boardTitle">APFC Panel</h3>
+                <p id="boardDesc">Automatically corrects power factor by controlling reactive power — lowering electricity costs and avoiding utility penalties.</p>
+              </div>
+              <div class="board__side">
+                <div class="board__tags" id="boardTags"><span>Lower electricity bills</span><span>No utility penalties</span></div>
+                <a href="products.html#apfc" class="power-btn" id="boardLink"><span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span><span class="power-btn__text">Explore panel</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TESTIMONIALS — case-study bento
+         NOTE: every quote, name and stat in this section is SAMPLE content
+         for layout. Replace with real client feedback (with permission).
+    ====================================================== -->
+    <section class="stories" id="testimonials">
+      <div class="stories__pin container-xl">
+        <div class="stories__layout">
+          <div class="stories__aside">
+            <span class="eyebrow eyebrow--light"><span class="led"></span>Client Stories</span>
+            <h2 class="section-title section-title--light" data-split>Real panels. <em>Real results.</em></h2>
+            <p class="stories__sub">What plant heads and project teams tell us after commissioning.</p>
+            <div class="stories__meter" aria-hidden="true">
+              <span class="stories__count"><b id="storyIndex">01</b> / <span id="storyTotal">05</span></span>
+              <span class="stories__bar"><span id="storyBar"></span></span>
+            </div>
+            <span class="stories__hint mono-label"><i class="bi bi-mouse"></i> Keep scrolling</span>
+          </div>
+
+          <div class="stories__window" id="storyWindow">
+            <div class="tstream" id="tstream">
+              <article class="tcard tcard--lime tcard--l">
+                <div class="tcard__body">
+                  <div class="tcard__who"><strong>Client Name</strong><span>Plant Head · Company Name</span></div>
+                  <blockquote>“The panel was built exactly around our load list. Commissioning was the smoothest we've had.”</blockquote>
+                  <div class="tcard__stats">
+                    <div><b data-count="100">0</b><b>%</b><span>On-schedule commissioning</span></div>
+                    <div><b data-count="2">0</b><b>x</b><span>Faster fault isolation</span></div>
+                  </div>
+                  <a href="blog.html" class="tcard__link">Read case study <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="tcard__photo"><img src="assets/images/products/pcc.jpg" alt="" loading="lazy"></div>
+              </article>
+              <article class="tcard tcard--cream tcard--r">
+                <div class="tcard__body">
+                  <div class="tcard__who"><strong>Client Name</strong><span>Electrical Manager · Company Name</span></div>
+                  <blockquote>“After the APFC panel went live, our power factor stayed stable and the penalty charges on our bill stopped.”</blockquote>
+                  <div class="tcard__stats">
+                    <div><b data-count="0">0</b><b></b><span>Utility penalty charges since go-live</span></div>
+                    <div><b data-count="100">0</b><b>%</b><span>Stable power factor</span></div>
+                  </div>
+                  <a href="blog.html" class="tcard__link">Read case study <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="tcard__photo"><img src="assets/images/products/apfc.jpg" alt="" loading="lazy"></div>
+              </article>
+              <article class="tcard tcard--amber tcard--c">
+                <div class="tcard__body">
+                  <div class="tcard__who"><strong>Client Name</strong><span>Maintenance Head · Company Name</span></div>
+                  <blockquote>“Quick to respond for breakdowns and preventive maintenance. They know panels inside out.”</blockquote>
+                  <div class="tcard__stats">
+                    <div><b data-count="4">0</b><b>h</b><span>Typical breakdown response</span></div>
+                    <div><b data-count="24">0</b><b>/7</b><span>Service support</span></div>
+                  </div>
+                  <a href="blog.html" class="tcard__link">Read case study <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="tcard__photo"><img src="assets/images/products/mcc.jpg" alt="" loading="lazy"></div>
+              </article>
+              <article class="tcard tcard--sky tcard--l">
+                <div class="tcard__body">
+                  <div class="tcard__who"><strong>Client Name</strong><span>Project Lead · Company Name</span></div>
+                  <blockquote>“Neat wiring, solid build quality and proper testing on every feeder — delivered on schedule.”</blockquote>
+                  <div class="tcard__stats">
+                    <div><b data-count="100">0</b><b>%</b><span>Feeders tested before dispatch</span></div>
+                    <div><b data-count="0">0</b><b></b><span>Rework items at handover</span></div>
+                  </div>
+                  <a href="blog.html" class="tcard__link">Read case study <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="tcard__photo"><img src="assets/images/products/pdb.jpg" alt="" loading="lazy"></div>
+              </article>
+              <article class="tcard tcard--mint tcard--r">
+                <div class="tcard__body">
+                  <div class="tcard__who"><strong>Client Name</strong><span>Operations Head · Company Name</span></div>
+                  <blockquote>“The VFD panels paid back faster than we planned.”</blockquote>
+                  <div class="tcard__stats">
+                    <div><b data-count="30">0</b><b>%</b><span>Lower energy use on motor loads</span></div>
+                    <div><b data-count="0">0</b><b></b><span>Unplanned shutdowns since handover</span></div>
+                  </div>
+                  <a href="blog.html" class="tcard__link">Read case study <i class="bi bi-chevron-right"></i></a>
+                </div>
+                <div class="tcard__photo"><img src="assets/images/products/vfd.jpg" alt="" loading="lazy"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CLIENTS
+    ====================================================== -->
+    <section class="clients" id="clients">
+      <div class="container-xl clients__head">
+        <h2 class="section-title section-title--sm" data-split>Powering the floors of <em>industry leaders.</em></h2>
+      </div>
+
+      <div class="marquee" data-direction="1">
+        <div class="marquee__inner">
+          <div class="marquee__group">
+            <div class="client-tile"><img src="assets/images/clients/adani.png" alt="Adani"></div>
+            <div class="client-tile"><img src="assets/images/clients/lnt.png" alt="L&amp;T"></div>
+            <div class="client-tile"><img src="assets/images/clients/signify.png" alt="Signify"></div>
+            <div class="client-tile"><img src="assets/images/clients/bf.png" alt="BF"></div>
+            <div class="client-tile"><img src="assets/images/clients/lechler.png" alt="Lechler"></div>
+            <div class="client-tile"><img src="assets/images/clients/kinsto.png" alt="Kinsto"></div>
+            <div class="client-tile"><img src="assets/images/clients/surya.png" alt="Surya"></div>
+            <div class="client-tile"><img src="assets/images/clients/welspun.png" alt="Welspun"></div>
+          </div>
+        </div>
+      </div>
+      <div class="clients__cable" aria-hidden="true"><span></span></div>
+      <div class="marquee" data-direction="-1">
+        <div class="marquee__inner">
+          <div class="marquee__group">
+            <div class="client-tile"><img src="assets/images/clients/surya.png" alt="Surya"></div>
+            <div class="client-tile"><img src="assets/images/clients/welspun.png" alt="Welspun"></div>
+            <div class="client-tile"><img src="assets/images/clients/adani.png" alt="Adani"></div>
+            <div class="client-tile"><img src="assets/images/clients/kinsto.png" alt="Kinsto"></div>
+            <div class="client-tile"><img src="assets/images/clients/lnt.png" alt="L&amp;T"></div>
+            <div class="client-tile"><img src="assets/images/clients/lechler.png" alt="Lechler"></div>
+            <div class="client-tile"><img src="assets/images/clients/signify.png" alt="Signify"></div>
+            <div class="client-tile"><img src="assets/images/clients/bf.png" alt="BF"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BLOG — editorial rows with cursor-follow preview
+    ====================================================== -->
+    <section class="blog section-pad" id="blog">
+      <div class="container-xl">
+        <div class="blog__head">
+          <div>
+            <h2 class="section-title" data-split>Notes from the <em>panel shop.</em></h2>
+          </div>
+          <a href="blog.html" class="power-btn power-btn--dark" data-reveal="up">
+            <span class="power-btn__icon"><i class="bi bi-arrow-right"></i><i class="bi bi-arrow-right"></i></span>
+            <span class="power-btn__text">All articles</span>
+          </a>
+        </div>
+
+        <div class="notes" id="blogList">
+          <a href="blog.html" class="note note--lead">
+            <span class="note__media"><img src="assets/images/blog-1.jpg" alt="" loading="lazy"></span>
+            <span class="note__body">
+              <span class="note__meta"><b>APFC</b><time>Nov 2026</time></span>
+              <h3>How an APFC panel pays for itself</h3>
+              <span class="note__excerpt">Why low power factor quietly raises your bill — and how stepwise capacitor switching fixes it.</span>
+              <span class="note__go"><span>Read article</span><i class="bi bi-arrow-up-right"></i></span>
+            </span>
+            <i class="note__bus" aria-hidden="true"></i>
+          </a>
+          <a href="blog.html" class="note ">
+            <span class="note__media note__media--product"><img src="assets/images/products/mcc.jpg" alt="" loading="lazy"></span>
+            <span class="note__body">
+              <span class="note__meta"><b>Guide</b><time>Oct 2026</time></span>
+              <h3>PCC vs MCC: which panel does your plant need?</h3>
+              <span class="note__excerpt">Power distribution or motor control — a simple way to tell them apart and plan both.</span>
+              <span class="note__go"><span>Read article</span><i class="bi bi-arrow-up-right"></i></span>
+            </span>
+            <i class="note__bus" aria-hidden="true"></i>
+          </a>
+          <a href="blog.html" class="note ">
+            <span class="note__media note__media--product"><img src="assets/images/products/busduct.jpg" alt="" loading="lazy"></span>
+            <span class="note__body">
+              <span class="note__meta"><b>Standards</b><time>Sep 2026</time></span>
+              <h3>IP42, IP54 or IP65? Choosing an enclosure rating</h3>
+              <span class="note__excerpt">Dust, water and site conditions — what each rating really protects against.</span>
+              <span class="note__go"><span>Read article</span><i class="bi bi-arrow-up-right"></i></span>
+            </span>
+            <i class="note__bus" aria-hidden="true"></i>
+          </a>
+          <a href="blog.html" class="note ">
+            <span class="note__media note__media--product"><img src="assets/images/products/vfd.jpg" alt="" loading="lazy"></span>
+            <span class="note__body">
+              <span class="note__meta"><b>Maintenance</b><time>Aug 2026</time></span>
+              <h3>A simple preventive maintenance checklist for LT panels</h3>
+              <span class="note__excerpt">What to inspect, how often, and the early warning signs that save you a shutdown.</span>
+              <span class="note__go"><span>Read article</span><i class="bi bi-arrow-up-right"></i></span>
+            </span>
+            <i class="note__bus" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER — busbar divider, circuit background, live status bar
+  ====================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="busbars" aria-hidden="true"><i class="bb bb--r"></i><i class="bb bb--y"></i><i class="bb bb--b"></i></div>
+    <svg class="footer-circuit" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120 H300 L360 180 H620 L660 140 H900"/>
+      <path d="M1440 80 H1180 L1120 140 H980"/>
+      <path d="M0 420 H220 L280 360 H520"/>
+      <path d="M1440 440 H1100 L1050 390 H820 L780 430 H640"/>
+    </svg>
+
+    <div class="container-xl footer-main">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <img src="assets/images/logo-light.png" alt="Evergreen Electrical Services" class="footer-logo">
+          <p class="footer-tag">Design, manufacturing and servicing of electrical control &amp; power panels.</p>
+          <p class="footer-motto">Your Necessity is Our Priority.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="LinkedIn" data-magnetic><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Facebook" data-magnetic><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Instagram" data-magnetic><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/919998433224" aria-label="WhatsApp" data-magnetic><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4 class="footer-h">Company</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><span data-text="Home">Home</span></a></li>
+            <li><a href="about.html"><span data-text="About Us">About Us</span></a></li>
+            <li><a href="blog.html"><span data-text="Blog">Blog</span></a></li>
+            <li><a href="contact.html"><span data-text="Contact">Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h4 class="footer-h">Panels</h4>
+          <ul class="footer-links">
+            <li><a href="products.html#apfc"><span data-text="APFC Panel">APFC Panel</span></a></li>
+            <li><a href="products.html#pcc"><span data-text="PCC Panel">PCC Panel</span></a></li>
+            <li><a href="products.html#mcc"><span data-text="MCC Panel">MCC Panel</span></a></li>
+            <li><a href="products.html#pdb"><span data-text="PDB Panel">PDB Panel</span></a></li>
+            <li><a href="products.html#plc"><span data-text="PLC Panel">PLC Panel</span></a></li>
+            <li><a href="products.html#hvac"><span data-text="HVAC Panel">HVAC Panel</span></a></li>
+            <li><a href="products.html#vfd"><span data-text="VFD Panel">VFD Panel</span></a></li>
+            <li><a href="products.html#busduct"><span data-text="LT Busduct">LT Busduct</span></a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+          <h4 class="footer-h">Reach Us</h4>
+          <div class="contact-tiles">
+            <a class="contact-tile" href="https://maps.google.com/?q=Wings+Business+Hub+Makarpura+Vadodara" target="_blank" rel="noopener">
+              <i class="bi bi-geo-alt"></i>
+              <span><small>Visit</small>102, Wings Business Hub, Makarpura, Vadodara, Gujarat 390010</span>
+            </a>
+            <button class="contact-tile" type="button" data-copy="+91 99984 33224">
+              <i class="bi bi-telephone"></i>
+              <span><small>Call · tap to copy</small>+91 99984 33224 <br>+91 93168 74546</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+            <button class="contact-tile" type="button" data-copy="info.ees59@gmail.com">
+              <i class="bi bi-envelope"></i>
+              <span><small>Email · tap to copy</small>info.ees59@gmail.com <br>evergreenelectrical59@gmail.com</span>
+              <em class="contact-tile__copied">Copied</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="container-xl status-bar__inner">
+        <span class="status-item"><span class="led"></span>Vadodara, IN · <span id="clock">--:--</span> IST</span>
+        <!-- <span class="status-item status-item--wave" aria-hidden="true">
+          <svg viewBox="0 0 120 24"><path id="sineWave" d="M0 12 Q 7.5 0 15 12 T 30 12 T 45 12 T 60 12 T 75 12 T 90 12 T 105 12 T 120 12"/></svg>
+          <span>415 V · 50 Hz</span>
+        </span> -->
+        <span class="status-item">© <span id="year">2026</span> Evergreen Electrical Services</span>
+        <span class="status-item">Made in India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       BACK TO TOP — pull-cord plug
+  ====================================================== -->
+  <button class="pull-cord" id="pullCord" type="button" aria-label="Back to top">
+    <span class="pull-cord__cable" id="pullCable"></span>
+    <span class="pull-cord__plug">
+      <svg viewBox="0 0 60 84" aria-hidden="true">
+        <rect class="plug-tail" x="24" y="0" width="12" height="18" rx="3"/>
+        <path class="plug-body" d="M2 40C2 24 14 14 30 14s28 10 28 26v26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/>
+        <path class="plug-bolt" d="M34 24 22 46h8l-3 16 13-23h-8l4-15z"/>
+        <rect class="plug-pin" x="17" y="68" width="6" height="16" rx="2"/>
+        <rect class="plug-pin" x="37" y="68" width="6" height="16" rx="2"/>
+      </svg>
+      <span class="pull-cord__pct" id="pullPct">0%</span>
+    </span>
+    <span class="pull-cord__hint">Pull to top</span>
+  </button>
+
+  <div class="toast-eg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/preloader3d.js"></script>
+  <script type="module" src="js/panel3d.js"></script>
+</body>
+</html>

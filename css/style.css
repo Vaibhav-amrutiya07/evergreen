@@ -985,3 +985,11 @@ a:hover .btn-eg__text .roll__inner, .btn-eg:hover .roll__inner,
 .hero .btn-eg--ghost-light { --fg: var(--eg-ink); --fill: var(--eg-ink); --fg-h: var(--eg-white); border-color: rgba(var(--eg-charcoal-rgb), .3); }
 .hero .spin-badge i { color: var(--eg-green); background: rgba(var(--eg-green-rgb), .1); }
 .hero .hud-corner { border-color: rgba(var(--eg-green-rgb), .85); }
+
+
+.offcanvas-header{
+  display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--bs-offcanvas-padding-y) var(--bs-offcanvas-padding-x);
+}
